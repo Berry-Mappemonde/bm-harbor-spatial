@@ -57,6 +57,11 @@ class SceneLayout(bundle: Bundle) {
     /** Unit normal of the canvas face (towards the user: +z). */
     fun canvasNormal(): V3 = V3(0.0, cos(tilt), sin(tilt))
 
+    // Just above the bezel, clear of the route and safety banner.
+    val guideCentre = tableToWorld(0.0, d / 2 + Dimensions.Table.BEZEL_M).let {
+        V3(it.x, it.y + 0.12, it.z + 0.16)
+    }
+
     /**
      * The merged detail panel in volume space. +pitch turns the face downward toward the eye (the bottom edge leans
      * slightly back, the top edge slightly forward). Yaw is kept at 0: the panel is centred and faces the user.

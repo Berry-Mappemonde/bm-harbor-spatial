@@ -127,6 +127,11 @@ class SceneEntities(private val layout: SceneLayout, private val data: LoadedBun
             val statusArgb = when (verdict.name) { "READY" -> Status.READY; "BLOCKED" -> Status.BLOCKED; else -> Status.NEEDS_REVIEW }
             val rec = e.primaryRecord
             if (rec != null) {
+                // The tall overview beacon disappears at harbour scale. Keep the planned
+                // stop visible as a blue sphere, distinct from the white record cube.
+                val stop = box(ChartPalette.SKY_STRONG, Vector3(1f, 1f, 1f), MeshResource.createSphere(0.012f))
+                table.addChild(stop)
+                markers += Marker(Projection.merc(e.routeStop.lon, e.routeStop.lat), stop, e.id, false)
                 val sig = e.uncertaintyProfile.sigmaXyM
                 ring(rec.lon, rec.lat, sig.typical, ChartPalette.GLOW_AMBER or 0xFF000000, 0.004f, layer)
                 ring(rec.lon, rec.lat, sig.max, ChartPalette.GLOW_AMBER, 0.003f, layer)

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">BM Harbor Spatial</string>
+    <string name="guide_select">Visez une balise et pincez pour vérifier la fiche du port</string>
+    <string name="guide_opening">%1$s · Ouverture de la fiche…</string>
+    <string name="guide_returning">Retour à la vue d’ensemble…</string>
+    <string name="gap_caption">Escale prévue → fiche officielle</string>
 
     <string name="verdict_ready">PRÊT</string>
     <string name="verdict_needs_review">À REVOIR</string>
@@ -52,4 +56,57 @@
         <item quantity="other">%1$d autres enregistrements masqués : %2$s.</item>
     </plurals>
     <string name="back_to_overview">← Retour à la vue d’ensemble</string>
+    <string name="compare_ports">Comparer les ports</string>
+    <string name="compare_prompt">Et si les deux fiches restaient inchangées ?</string>
+    <string name="compare_base">Référence</string>
+    <string name="compare_reference_date">Référence : %1$s</string>
+    <string name="compare_simulated_date">Date simulée : %1$s</string>
+    <string name="compare_days">+%1$d jours</string>
+    <string name="compare_port">Port</string>
+    <string name="compare_record">Fiche</string>
+    <string name="compare_zone">Même zone</string>
+    <string name="zone_unavailable">Aucune fiche officielle pour comparer les zones.</string>
+    <string name="compare_limits">Âge : révision dès %1$d jours, blocage après %2$d jours.</string>
+    <string name="compare_simulation">Simulation. La carte garde sa date initiale.</string>
+    <string name="compare_diagnosis">← Diagnostic</string>
+    <string name="compare_view">Voir %1$s →</string>
+    <string name="safety_notice">Préparation des escales et médiation scientifique — ne pas utiliser pour la navigation. Ne remplace pas les cartes officielles ENC.</string>
+    <string name="profile_directions">Instructions nautiques illustrées</string>
+    <string name="profile_sketch">Guide nautique / croquis de mouillage</string>
+    <string name="profile_ortho">Orthophotographie aérienne verticale récente</string>
+    <string name="profile_historical">Carte hydrographique ancienne (ex. XIXᵉ siècle)</string>
+    <string name="profile_oblique">Photographie aérienne oblique</string>
+    <string name="plan_open">Suivi</string>
+    <string name="plan_title">Suivi · %1$s</string>
+    <string name="plan_timeline">Dates</string>
+    <string name="plan_refresh">Simulation</string>
+    <string name="plan_checks">Vérifications</string>
+    <string name="plan_back">← Comparaison</string>
+    <string name="plan_reset">Date initiale</string>
+    <string name="plan_review">Début de révision</string>
+    <string name="plan_expiry">Source expirée</string>
+    <string name="plan_event">%1$s · %2$s</string>
+    <string name="plan_step">Jour %1$d → %2$d</string>
+    <string name="plan_unavailable">Vérifiez la fiche initiale et sa date avant de simuler son âge.</string>
+    <string name="plan_age">Âge de la source · %1$d jours</string>
+    <string name="plan_select">Choisissez une date pour tester une vérification. La carte reste inchangée.</string>
+    <string name="plan_preview">Et si la fiche était vérifiée à cette date ? Seul son âge change.</string>
+    <string name="plan_stored">Fiche inchangée</string>
+    <string name="plan_fresh">Simulation · 0 jour</string>
+    <string name="plan_remaining">Points à vérifier</string>
+    <string name="plan_cleared">Motifs levés par la mise à jour</string>
+    <string name="plan_none">Aucun</string>
+    <string name="plan_notes">%1$d/%2$d examinés pour cette session. Le verdict reste inchangé.</string>
+    <string name="plan_clear">Effacer les marques</string>
+    <string name="plan_new">Depuis la référence</string>
+    <string name="plan_find">Retrouver la fiche officielle manquante</string>
+    <string name="plan_date">Vérifier la date d’extraction</string>
+    <string name="plan_zone">Comparer les zones · %1$s / %2$s</string>
+    <string name="plan_gap">Vérifier les deux positions · %1$s</string>
+    <string name="plan_validation">Confirmer la validation de la fiche</string>
+    <string name="plan_source">Vérifier la source · %1$s</string>
+    <string name="plan_no_source">Aucune source indiquée</string>
+    <string name="plan_marked">Examiné · %1$s</string>
+    <string name="plan_unmarked">À vérifier · %1$s</string>
+    <string name="plan_record">Fiche officielle · %1$s</string>
 </resources>

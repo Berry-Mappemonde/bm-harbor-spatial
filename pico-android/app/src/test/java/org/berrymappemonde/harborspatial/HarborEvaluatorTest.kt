@@ -13,6 +13,7 @@ import org.berrymappemonde.harborspatial.domain.ReasonCode
 import org.berrymappemonde.harborspatial.domain.Verdict
 import org.berrymappemonde.harborspatial.geo.Projection
 import org.berrymappemonde.harborspatial.spatial.SceneLayout
+import org.berrymappemonde.harborspatial.spatial.comparePorts
 import org.berrymappemonde.harborspatial.spatial.formatDate
 import org.berrymappemonde.harborspatial.spatial.panelLocale
 import org.berrymappemonde.harborspatial.ui.theme.HarborTokens
@@ -184,6 +185,51 @@ class BundleEscalesTest {
             assertEquals(plain.cy, view.cy, 1e-9)
         }
         assertEquals(Projection.viewFromBbox(loaded.bundle.corridor.overviewView.bbox, layout.w, layout.d), layout.overview)
+    }
+
+    @Test
+    fun unchangedRecordsAgeIndependentlyOfTheChart() {
+        val bundle = loaded.bundle
+        val future = comparePorts(bundle, 90)
+        assertEquals("2027-03-06", future.date)
+        val byId = bundle.escales.map { it.id }.zip(future.results).toMap()
+        assertEquals(listOf(ReasonCode.SOURCE_AGING), byId.getValue("ajaccio").reasons)
+        assertEquals(Verdict.NEEDS_REVIEW, byId.getValue("ajaccio").verdict)
+        assertEquals(Verdict.BLOCKED, byId.getValue("marigot").verdict)
+        for ((id, result) in byId) {
+            assertEquals(192L, result.ageDays)
+            assertEquals(loaded.evaluations.getValue(id).gapKmDisplay, result.gapKmDisplay)
+            assertEquals(loaded.evaluations.getValue(id).zoneMatch, result.zoneMatch)
+        }
+        assertTrue(comparePorts(bundle, 365).results.all { ReasonCode.SOURCE_EXPIRED in it.reasons })
+        assertEquals(bundle.escales.map { loaded.evaluations.getValue(it.id) }, comparePorts(bundle, 0).results)
+        assertEquals("2026-12-06", bundle.referenceDate)
+    }
+
+    @Test
+    fun comparisonDoesNotInventMissingEvidence() {
+        val bundle = loaded.bundle.copy(escales = loaded.bundle.escales.map { it.copy(primaryRecord = null) })
+        for (result in comparePorts(bundle, 365).results) {
+            assertEquals(listOf(ReasonCode.NO_OFFICIAL_RECORD), result.reasons)
+            assertTrue(result.ageDays == null && result.gapKm == null && result.zoneMatch == null)
+        }
+        assertThrows(BundleException::class.java) {
+            BundleParser.parse(loaded.raw.replace("2026-12-06", "2026-02-30"))
+        }
+    }
+
+    @Test
+    fun overviewGuideClearsTheChartAndFitsInsideTheVolume() {
+        val layout = SceneLayout(loaded.bundle)
+        val top = layout.tableToWorld(0.0, layout.d / 2 + Dimensions.Table.BEZEL_M)
+        val guide = layout.guideCentre
+        val volume = layout.volumeSizeM()
+        // Allow two lines plus padding at the calibrated 1250 dp/m.
+        val halfHeight = (2 * 42 + 32) / 2500.0
+        assertTrue(guide.y - halfHeight > top.y)
+        assertTrue(guide.y + halfHeight < volume.y / 2)
+        assertTrue(kotlin.math.abs(guide.z) + halfHeight < volume.z / 2)
+        assertTrue(kotlin.math.abs(guide.x) + 1100 / 2500.0 < volume.x / 2)
     }
 
     @Test

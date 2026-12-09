@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">BM Harbor Spatial</string>
+    <string name="guide_select">Point at a beacon and pinch to check its port record</string>
+    <string name="guide_opening">Opening %1$s…</string>
+    <string name="guide_returning">Returning to the route…</string>
+    <string name="gap_caption">Route stop to official record</string>
 
     <!-- Verdict badges (data codes READY / NEEDS_REVIEW / BLOCKED stay unchanged in the evaluator). -->
     <string name="verdict_ready">READY</string>
@@ -55,4 +59,57 @@
         <item quantity="other">%1$d other records hidden: %2$s.</item>
     </plurals>
     <string name="back_to_overview">← Back to overview</string>
+    <string name="compare_ports">Compare ports</string>
+    <string name="compare_prompt">What if neither record is updated?</string>
+    <string name="compare_base">Reference</string>
+    <string name="compare_reference_date">Reference: %1$s</string>
+    <string name="compare_simulated_date">Simulated: %1$s</string>
+    <string name="compare_days">+%1$d days</string>
+    <string name="compare_port">Port</string>
+    <string name="compare_record">Record</string>
+    <string name="compare_zone">Zone match</string>
+    <string name="zone_unavailable">No official record to compare zones.</string>
+    <string name="compare_limits">Source age: review at %1$d days, block after %2$d days.</string>
+    <string name="compare_simulation">Simulation only. The chart keeps its original date.</string>
+    <string name="compare_diagnosis">← Diagnosis</string>
+    <string name="compare_view">View %1$s →</string>
+    <string name="safety_notice">Harbour-call preparation and science outreach tool — not for navigation. Does not replace official ENC charts.</string>
+    <string name="profile_directions">Illustrated sailing directions</string>
+    <string name="profile_sketch">Nautical guide / anchorage sketch</string>
+    <string name="profile_ortho">Modern nadir aerial orthophoto</string>
+    <string name="profile_historical">Historical hydrographic chart (e.g. 19th century)</string>
+    <string name="profile_oblique">Oblique aerial photograph</string>
+    <string name="plan_open">Review plan</string>
+    <string name="plan_title">Review · %1$s</string>
+    <string name="plan_timeline">Timeline</string>
+    <string name="plan_refresh">Refresh test</string>
+    <string name="plan_checks">Checklist</string>
+    <string name="plan_back">← Comparison</string>
+    <string name="plan_reset">Reset date</string>
+    <string name="plan_review">Review begins</string>
+    <string name="plan_expiry">Source expires</string>
+    <string name="plan_event">%1$s · %2$s</string>
+    <string name="plan_step">Day %1$d → %2$d</string>
+    <string name="plan_unavailable">Check the original record and timestamp before modelling source age.</string>
+    <string name="plan_age">Source age · %1$d days</string>
+    <string name="plan_select">Choose a date to test a new source check. The chart stays unchanged.</string>
+    <string name="plan_preview">What if the same record were checked on this date? Only its age changes.</string>
+    <string name="plan_stored">Unchanged record</string>
+    <string name="plan_fresh">Simulated · age 0</string>
+    <string name="plan_remaining">Still flagged</string>
+    <string name="plan_cleared">Cleared by age reset</string>
+    <string name="plan_none">None</string>
+    <string name="plan_notes">%1$d/%2$d reviewed this session. Marks never change the verdict.</string>
+    <string name="plan_clear">Clear marks</string>
+    <string name="plan_new">New since reference</string>
+    <string name="plan_find">Find the missing official record</string>
+    <string name="plan_date">Verify the extraction date</string>
+    <string name="plan_zone">Compare zone IDs · %1$s / %2$s</string>
+    <string name="plan_gap">Verify stop and record positions · %1$s</string>
+    <string name="plan_validation">Confirm record validation</string>
+    <string name="plan_source">Check the source · %1$s</string>
+    <string name="plan_no_source">No source listed</string>
+    <string name="plan_marked">Reviewed · %1$s</string>
+    <string name="plan_unmarked">To check · %1$s</string>
+    <string name="plan_record">Official record · %1$s</string>
 </resources>

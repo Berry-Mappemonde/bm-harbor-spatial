@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import type { LoadedData } from "../data/loadBundle";
+import { updateMarks, type ReviewCheck, type ReviewMarks } from "../domain/reviewPlan";
 
 /** `side` = overview pushed to the left while a right-hand drawer (steps 4 and 5) is open. */
 export type Target = { kind: "overview"; side?: boolean } | { kind: "harbour"; id: string };
@@ -15,6 +16,8 @@ export const sameTarget = (a: Target | null, b: Target | null) =>
   !!a && !!b && a.kind === b.kind && (a.kind === "overview" || (b.kind === "harbour" && a.id === b.id));
 
 interface State {
+  reviewMarks: ReviewMarks;
+  markReview: (key: string, check: ReviewCheck | null) => void;
   data: LoadedData | null;
   launchHash: string | null;
   step: number;
@@ -35,6 +38,8 @@ interface State {
 }
 
 export const useStore = create<State>((set, get) => ({
+  reviewMarks: {},
+  markReview: (key, check) => set((s) => ({ reviewMarks: updateMarks(s.reviewMarks, key, check) })),
   data: null,
   launchHash: null,
   step: 1,
@@ -43,7 +48,7 @@ export const useStore = create<State>((set, get) => ({
   settled: null,
   lastZoomMs: null,
   hovered: null,
-  setData: (data) => set({ data }),
+  setData: (data) => set({ data, reviewMarks: {} }),
   setLaunchHash: (launchHash) => set({ launchHash }),
   goStep: (n) => {
     const step = Math.min(STEP_COUNT, Math.max(1, n));
