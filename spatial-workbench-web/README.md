@@ -22,6 +22,27 @@ yarn build      # type-check + production build in dist/
 yarn preview    # serve dist/
 ```
 
+## Review a bundle update offline
+
+Before replacing the bundled data, compare the shipped file with a candidate from the
+workbench directory. Use Node 22.6+ with TypeScript stripping. Both files stay local.
+
+```bash
+yarn review:bundle ../shared/harbor_spatial_bundle.json candidate.json
+node --experimental-strip-types src/tools/reviewBundle.ts ../shared/harbor_spatial_bundle.json candidate.json --json --fail-on-new-flags
+```
+
+The report matches ports by ID and replays the existing evaluator in a fixed order.
+It advances the old record to the candidate date, applies the candidate thresholds,
+then substitutes the candidate evidence. Each step lists added and cleared reasons.
+For example, moving the shipped date to 6 March 2027 adds `SOURCE_AGING` to Marigot
+even though its verdict stays `BLOCKED`. Changes to source URLs appear separately.
+
+Use `--json` for structured output. The optional `--fail-on-new-flags` returns exit
+code 2 if the final candidate has any reason absent from the corresponding original
+port. Temporary flags cleared during replay do not count. Invalid input returns 1.
+Otherwise the command returns 0. This reviews record quality only, never navigability.
+
 ## Evaluator test
 
 ```bash
