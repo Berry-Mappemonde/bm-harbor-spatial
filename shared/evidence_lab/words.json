@@ -1,0 +1,590 @@
+{
+  "assessment": {
+    "en": "Five-case assessment",
+    "fr": "Évaluation en cinq cas"
+  },
+  "startassessment": {
+    "en": "Begin assessment",
+    "fr": "Commencer l’évaluation"
+  },
+  "assessmenthelp": {
+    "en": "Predict five verdicts from different topics. Each answer is scored once. Results show where to practise next.",
+    "fr": "Prévoyez cinq verdicts de thèmes différents. Chaque réponse compte une fois. Le bilan indique les points à revoir."
+  },
+  "finish": {
+    "en": "Finish assessment",
+    "fr": "Terminer l’évaluation"
+  },
+  "scorelabel": {
+    "en": "Correct answers",
+    "fr": "Bonnes réponses"
+  },
+  "continue": {
+    "en": "Next question",
+    "fr": "Question suivante"
+  },
+  "missed": {
+    "en": "Review this case",
+    "fr": "Revoir ce cas"
+  },
+  "assessmentresult": {
+    "en": "Assessment results",
+    "fr": "Bilan de l’évaluation"
+  },
+  "question": {
+    "en": "Question",
+    "fr": "Question"
+  },
+  "completeassessment": {
+    "en": "Assessment complete",
+    "fr": "Évaluation terminée"
+  },
+  "repeat": {
+    "en": "New assessment",
+    "fr": "Nouvelle évaluation"
+  },
+  "noresult": {
+    "en": "Complete the assessment to see the result.",
+    "fr": "Terminez l’évaluation pour voir le bilan."
+  },
+  "quitassessment": {
+    "en": "Leave assessment",
+    "fr": "Quitter l’évaluation"
+  },
+  "noalternate": {
+    "en": "This port has no hidden alternative.",
+    "fr": "Cette escale ne possède aucune autre fiche."
+  },
+  "interrupted": {
+    "en": "Leave this unfinished assessment?",
+    "fr": "Quitter cette évaluation en cours ?"
+  },
+  "remaining": {
+    "en": "Remaining questions",
+    "fr": "Questions restantes"
+  },
+  "evidence": {
+    "en": "Evidence",
+    "fr": "Preuves"
+  },
+  "pins": {
+    "en": "Saved experiments",
+    "fr": "Expériences enregistrées"
+  },
+  "savecase": {
+    "en": "Save these inputs",
+    "fr": "Enregistrer ces données"
+  },
+  "saved": {
+    "en": "Experiment saved",
+    "fr": "Expérience enregistrée"
+  },
+  "pinhelp": {
+    "en": "Save a result to compare two sets of inputs on this port.",
+    "fr": "Enregistrez un résultat pour comparer deux jeux de données sur cette escale."
+  },
+  "pinlimit": {
+    "en": "Eight experiments are saved. Remove one to save another.",
+    "fr": "Huit expériences enregistrées. Effacez-en une pour continuer."
+  },
+  "pinlabel": {
+    "en": "Experiment",
+    "fr": "Expérience"
+  },
+  "left": {
+    "en": "First experiment",
+    "fr": "Première expérience"
+  },
+  "right": {
+    "en": "Second experiment",
+    "fr": "Deuxième expérience"
+  },
+  "load": {
+    "en": "Open these inputs",
+    "fr": "Ouvrir ces données"
+  },
+  "remove": {
+    "en": "Remove selected experiment",
+    "fr": "Effacer l’expérience choisie"
+  },
+  "diff": {
+    "en": "Compare saved inputs",
+    "fr": "Comparer les expériences"
+  },
+  "identical": {
+    "en": "Same inputs",
+    "fr": "Données identiques"
+  },
+  "changed": {
+    "en": "Changed inputs",
+    "fr": "Données modifiées"
+  },
+  "plane": {
+    "en": "Evidence map",
+    "fr": "Carte des preuves"
+  },
+  "stop": {
+    "en": "Planned stop",
+    "fr": "Escale prévue"
+  },
+  "primaryrecord": {
+    "en": "Official primary",
+    "fr": "Fiche principale officielle"
+  },
+  "separation": {
+    "en": "Separation from stop",
+    "fr": "Distance à l’escale"
+  },
+  "bearing": {
+    "en": "Bearing from stop",
+    "fr": "Relèvement depuis l’escale"
+  },
+  "east": {
+    "en": "East offset",
+    "fr": "Écart est"
+  },
+  "north": {
+    "en": "North offset",
+    "fr": "Écart nord"
+  },
+  "zones": {
+    "en": "Stop / record zone",
+    "fr": "Zones escale / fiche"
+  },
+  "sourcesoverlap": {
+    "en": "Citations shared by records",
+    "fr": "Citations communes aux fiches"
+  },
+  "unique": {
+    "en": "Distinct citations",
+    "fr": "Références distinctes"
+  },
+  "noShared": {
+    "en": "No shared citations",
+    "fr": "Aucune citation commune"
+  },
+  "displayed": {
+    "en": "Selected record",
+    "fr": "Fiche sélectionnée"
+  },
+  "scope": {
+    "en": "Stored on this device for this port and bundle.",
+    "fr": "Enregistré sur cet appareil pour cette escale et ce lot."
+  },
+  "groupresult": {
+    "en": "Performance by topic",
+    "fr": "Résultats par thème"
+  },
+  "solvedall": {
+    "en": "Completed",
+    "fr": "Terminé"
+  },
+  "unseen": {
+    "en": "Unattempted cases",
+    "fr": "Cas inédits"
+  },
+  "weak": {
+    "en": "Needs another attempt",
+    "fr": "À réessayer"
+  },
+  "best": {
+    "en": "Correct attempts",
+    "fr": "Réponses correctes"
+  },
+  "launch": {
+    "en": "Evidence lab",
+    "fr": "Atelier des preuves"
+  },
+  "home": {
+    "en": "Port investigation",
+    "fr": "Étude de l’escale"
+  },
+  "inspect": {
+    "en": "Inspect records",
+    "fr": "Examiner les fiches"
+  },
+  "guided": {
+    "en": "Practice cases",
+    "fr": "Cas pratiques"
+  },
+  "sandbox": {
+    "en": "Test a change",
+    "fr": "Tester une modification"
+  },
+  "history": {
+    "en": "My progress",
+    "fr": "Ma progression"
+  },
+  "back": {
+    "en": "Back",
+    "fr": "Retour"
+  },
+  "next": {
+    "en": "Next",
+    "fr": "Suivant"
+  },
+  "previous": {
+    "en": "Previous",
+    "fr": "Précédent"
+  },
+  "chart": {
+    "en": "Chart verdict",
+    "fr": "Verdict de la carte"
+  },
+  "model": {
+    "en": "Simulated verdict",
+    "fr": "Verdict simulé"
+  },
+  "result": {
+    "en": "Explanation",
+    "fr": "Explication"
+  },
+  "predict": {
+    "en": "Predict this verdict",
+    "fr": "Prédire le verdict"
+  },
+  "correct": {
+    "en": "Correct prediction",
+    "fr": "Prédiction correcte"
+  },
+  "miss": {
+    "en": "Compare your prediction with the result",
+    "fr": "Comparez votre prédiction au résultat"
+  },
+  "your": {
+    "en": "Your answer",
+    "fr": "Votre réponse"
+  },
+  "reveal": {
+    "en": "Run evaluator",
+    "fr": "Évaluer"
+  },
+  "try": {
+    "en": "Try this case",
+    "fr": "Essayer ce cas"
+  },
+  "again": {
+    "en": "Try again",
+    "fr": "Réessayer"
+  },
+  "edit": {
+    "en": "Edit inputs",
+    "fr": "Modifier les données"
+  },
+  "reset": {
+    "en": "Reset inputs",
+    "fr": "Réinitialiser"
+  },
+  "details": {
+    "en": "Input values",
+    "fr": "Données utilisées"
+  },
+  "added": {
+    "en": "Flags added",
+    "fr": "Motifs ajoutés"
+  },
+  "cleared": {
+    "en": "Flags cleared",
+    "fr": "Motifs levés"
+  },
+  "retained": {
+    "en": "Flags still present",
+    "fr": "Motifs conservés"
+  },
+  "empty": {
+    "en": "None",
+    "fr": "Aucun"
+  },
+  "observed": {
+    "en": "Original chart",
+    "fr": "Carte initiale"
+  },
+  "record": {
+    "en": "Record",
+    "fr": "Fiche"
+  },
+  "age": {
+    "en": "Source age",
+    "fr": "Âge de la source"
+  },
+  "zone": {
+    "en": "Zone assignment",
+    "fr": "Zone attribuée"
+  },
+  "distance": {
+    "en": "Stop-to-record gap",
+    "fr": "Écart escale–fiche"
+  },
+  "validation": {
+    "en": "Validation",
+    "fr": "Validation"
+  },
+  "position": {
+    "en": "Position and zone",
+    "fr": "Position et zone"
+  },
+  "combined": {
+    "en": "Combined evidence",
+    "fr": "Preuves combinées"
+  },
+  "primary": {
+    "en": "Primary record",
+    "fr": "Fiche principale"
+  },
+  "alternate": {
+    "en": "First hidden alternative",
+    "fr": "Première fiche masquée"
+  },
+  "none": {
+    "en": "No record",
+    "fr": "Aucune fiche"
+  },
+  "original": {
+    "en": "As recorded",
+    "fr": "Valeur de la fiche"
+  },
+  "zero": {
+    "en": "Same position",
+    "fr": "Même position"
+  },
+  "review_below": {
+    "en": "10 m below review limit",
+    "fr": "10 m sous le seuil de révision"
+  },
+  "review_before": {
+    "en": "Day before review",
+    "fr": "Veille du seuil de révision"
+  },
+  "review": {
+    "en": "At review threshold",
+    "fr": "Au seuil de révision"
+  },
+  "block": {
+    "en": "At upper threshold",
+    "fr": "Au seuil supérieur"
+  },
+  "block_above": {
+    "en": "10 m past blocking limit",
+    "fr": "10 m au-delà du seuil"
+  },
+  "today": {
+    "en": "Same day",
+    "fr": "Même jour"
+  },
+  "expired": {
+    "en": "First expired day",
+    "fr": "Premier jour expiré"
+  },
+  "future": {
+    "en": "One day in the future",
+    "fr": "Un jour dans le futur"
+  },
+  "invalid": {
+    "en": "Invalid timestamp",
+    "fr": "Horodatage invalide"
+  },
+  "match": {
+    "en": "Zones agree",
+    "fr": "Zones concordantes"
+  },
+  "different": {
+    "en": "Zones differ",
+    "fr": "Zones différentes"
+  },
+  "unknown": {
+    "en": "Unknown stop zone",
+    "fr": "Zone d’escale inconnue"
+  },
+  "yes": {
+    "en": "Validated",
+    "fr": "Validée"
+  },
+  "no": {
+    "en": "Unvalidated",
+    "fr": "Non validée"
+  },
+  "unavailable": {
+    "en": "Unavailable",
+    "fr": "Indisponible"
+  },
+  "id": {
+    "en": "Record ID",
+    "fr": "Identifiant de fiche"
+  },
+  "extracted": {
+    "en": "Extracted",
+    "fr": "Extraite le"
+  },
+  "source": {
+    "en": "Source references",
+    "fr": "Références des sources"
+  },
+  "hidden": {
+    "en": "Hidden alternative",
+    "fr": "Fiche masquée"
+  },
+  "reason": {
+    "en": "Reason for exclusion",
+    "fr": "Motif d’exclusion"
+  },
+  "coordinates": {
+    "en": "Longitude / latitude",
+    "fr": "Longitude / latitude"
+  },
+  "reviewed": {
+    "en": "Marked as inspected",
+    "fr": "Examinée"
+  },
+  "mark": {
+    "en": "Mark inspected",
+    "fr": "Marquer comme examinée"
+  },
+  "unmark": {
+    "en": "Remove inspection mark",
+    "fr": "Retirer la marque"
+  },
+  "track": {
+    "en": "Case group",
+    "fr": "Famille de cas"
+  },
+  "attempts": {
+    "en": "Attempts",
+    "fr": "Essais"
+  },
+  "solved": {
+    "en": "Cases answered correctly",
+    "fr": "Cas réussis"
+  },
+  "retrylist": {
+    "en": "Practice missed cases",
+    "fr": "Revoir les erreurs"
+  },
+  "nomiss": {
+    "en": "No outstanding missed cases",
+    "fr": "Aucune erreur à revoir"
+  },
+  "days": {
+    "en": "days",
+    "fr": "jours"
+  },
+  "limits": {
+    "en": "Thresholds",
+    "fr": "Seuils"
+  },
+  "tip": {
+    "en": "Choose an input to cycle its value. Run the evaluator to compare with the chart.",
+    "fr": "Sélectionnez une donnée pour changer sa valeur. Évaluez pour comparer avec la carte."
+  },
+  "readonly": {
+    "en": "Exercise inputs apply only inside the lab.",
+    "fr": "Les modifications s’appliquent uniquement dans l’atelier."
+  },
+  "recordtip": {
+    "en": "Inspect every distinct record and its cited sources, including hidden alternatives.",
+    "fr": "Examinez chaque fiche et ses sources, y compris les alternatives masquées."
+  },
+  "ready": {
+    "en": "READY",
+    "fr": "PRÊT"
+  },
+  "needs_review": {
+    "en": "NEEDS REVIEW",
+    "fr": "À REVOIR"
+  },
+  "blocked": {
+    "en": "BLOCKED",
+    "fr": "BLOQUÉ"
+  },
+  "no_official_record": {
+    "en": "No official record",
+    "fr": "Aucune fiche officielle"
+  },
+  "source_expired": {
+    "en": "Source expired",
+    "fr": "Source expirée"
+  },
+  "source_aging": {
+    "en": "Source needs review",
+    "fr": "Source à revoir"
+  },
+  "zone_mismatch": {
+    "en": "Zone mismatch",
+    "fr": "Zones différentes"
+  },
+  "gap_over_limit": {
+    "en": "Distance exceeds upper limit",
+    "fr": "Écart supérieur à la limite"
+  },
+  "gap_review": {
+    "en": "Distance needs review",
+    "fr": "Écart à revoir"
+  },
+  "source_date_invalid": {
+    "en": "Source date invalid or future",
+    "fr": "Date invalide ou future"
+  },
+  "not_validated": {
+    "en": "Record unvalidated",
+    "fr": "Fiche non validée"
+  },
+  "total": {
+    "en": "Total",
+    "fr": "Total"
+  },
+  "filter": {
+    "en": "Group",
+    "fr": "Groupe"
+  },
+  "all": {
+    "en": "All groups",
+    "fr": "Tous les groupes"
+  },
+  "choose": {
+    "en": "Choose case",
+    "fr": "Choisir le cas"
+  },
+  "baseline": {
+    "en": "Chart inputs",
+    "fr": "Données de la carte"
+  },
+  "compare": {
+    "en": "Compare results",
+    "fr": "Comparer les résultats"
+  },
+  "sourceAgeExact": {
+    "en": "Age at the chart reference date",
+    "fr": "Âge à la date de référence"
+  },
+  "missingrec": {
+    "en": "No record in this slot",
+    "fr": "Aucune fiche à cet emplacement"
+  },
+  "reference": {
+    "en": "Reference date",
+    "fr": "Date de référence"
+  },
+  "score": {
+    "en": "First correct answers",
+    "fr": "Premières réponses correctes"
+  },
+  "latest": {
+    "en": "Last answer",
+    "fr": "Dernière réponse"
+  },
+  "practice": {
+    "en": "Practice",
+    "fr": "Exercices"
+  },
+  "clear": {
+    "en": "Clear local progress",
+    "fr": "Effacer la progression locale"
+  },
+  "confirm": {
+    "en": "Confirm reset",
+    "fr": "Confirmer l’effacement"
+  },
+  "cancel": {
+    "en": "Cancel",
+    "fr": "Annuler"
+  }
+}

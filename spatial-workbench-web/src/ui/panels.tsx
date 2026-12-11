@@ -1,4 +1,6 @@
 import { ArrowLeft, ShieldCheck, ScanSearch } from "lucide-react";
+import { useState } from "react";
+import { EvidenceLab } from "../lab/EvidenceLab";
 import { useStore } from "../state/store";
 import { formatDate, hostOf, titleOf } from "../domain/format";
 import { REASON_LABELS, type Evaluation, type Verdict } from "../domain/harborEvaluator";
@@ -32,6 +34,11 @@ function ZoneLine({ label, zone, testId }: { label: string; zone: Zone | null; t
 }
 
 export function OfficialSourcesPanel({ escale }: { escale: Escale }) {
+  const [labPort, setLabPort] = useState<string | null>(null);
+  const bundle = useStore((s) => s.data?.bundle);
+  if (bundle && labPort === escale.id) {
+    return <EvidenceLab key={escale.id} port={escale} bundle={bundle} close={() => setLabPort(null)} />;
+  }
   const rec = escale.primary_record;
   const hidden = escale.hidden_records;
   const place = rec ? [rec.name, rec.zone_name].filter(Boolean).join(", ") : "";
@@ -41,6 +48,8 @@ export function OfficialSourcesPanel({ escale }: { escale: Escale }) {
   return (
     <div data-testid="panel-official-sources" className="spatial-panel w-full overflow-hidden rounded-[14px] border border-m-line bg-m-panel text-left">
       <PanelHeader icon={<ScanSearch className="size-4 text-m-accent-fg" aria-hidden="true" />} title="Official sources & EEZ" />
+      <button type="button" className="ml-5 mt-2 rounded-full border border-sky-300/40 px-3 py-1 text-sm font-semibold text-sky-200 hover:border-sky-300"
+        onClick={() => setLabPort(escale.id)}>Evidence lab</button>
       <section className="space-y-3 px-5 py-3" data-testid="place-clearance" aria-labelledby="clearance-title">
         <div className="flex items-start gap-3">
           <ShieldCheck className="mt-0.5 size-5 shrink-0 text-m-accent-fg" aria-hidden="true" />
