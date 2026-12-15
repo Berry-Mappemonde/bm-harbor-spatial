@@ -1,0 +1,97 @@
+import { describe, expect, it } from "vitest";
+import {
+  COLUMN_M,
+  INSET_SOUTH_M,
+  INSET_X_M,
+  PILOT_FOOT_M,
+  PUBLISHED_DRAFT_M,
+  PUBLISHED_LOA_M,
+  RING_SYMBOL_M,
+  anchorSwing,
+  diagram,
+  frameFor,
+  insetFromCenter,
+  ringSamples,
+  shippedFrame,
+  underwaterCopy,
+  verticalScale,
+} from "./underwaterView";
+
+describe("underwater view", () => {
+  it("shows a pilot foot of 2.1 m", () => {
+    const frame = shippedFrame();
+    expect(frame.pilotFootM).toBe(PILOT_FOOT_M);
+    expect(frame.pilotFootM).toBe(2.1);
+    expect(underwaterCopy(frame, "en").pilotFoot).toBe("Pilot foot 2.1 m");
+    expect(underwaterCopy(frame, "fr").pilotFoot).toBe("Pied de pilote 2,1 m");
+    expect(underwaterCopy(frame, "en").draft).toBe("Draft 1.65 m");
+    expect(underwaterCopy(frame, "fr").draft).toBe("Tirant d'eau 1,65 m");
+  });
+
+  it("names the swing circle AnchorSwing and drops the radius when the rode is missing", () => {
+    const frame = shippedFrame();
+    expect(frame.swing.state).toBe("dropout");
+    expect(frame.swing.radiusM).toBeNull();
+    expect(frame.swing.rodeM).toBeNull();
+    const en = underwaterCopy(frame, "en");
+    const fr = underwaterCopy(frame, "fr");
+    expect(en.swingName).toBe("AnchorSwing");
+    expect(fr.swingName).toBe("AnchorSwing");
+    expect(en.swing).toBe("Sensor dropout");
+    expect(fr.swing).toBe("Perte de capteur");
+    expect(en.swing).not.toMatch(/\d/);
+    expect(diagram(frame).ringDropout).toBe(true);
+    expect(diagram(frame).ringRadiusM).toBe(RING_SYMBOL_M);
+  });
+
+  it("computes the swinging radius as LOA plus rode when the sensor is live", () => {
+    const swing = anchorSwing(PUBLISHED_LOA_M, 20);
+    expect(swing.state).toBe("live");
+    expect(swing.radiusM).toBeCloseTo(PUBLISHED_LOA_M + 20, 9);
+    const copy = underwaterCopy(frameFor(8, 20), "en");
+    expect(copy.swing).toBe("Swing circle 33.9 m");
+    expect(copy.depth).toBe("Depth 8.0 m");
+  });
+
+  it("treats a bad rode or sounding as sensor dropout and shows no invented number", () => {
+    for (const rode of [null, -1, Number.NaN, Number.POSITIVE_INFINITY]) {
+      const swing = anchorSwing(PUBLISHED_LOA_M, rode);
+      expect(swing.state).toBe("dropout");
+      expect(swing.radiusM).toBeNull();
+    }
+    const frame = frameFor(Number.NaN, -4);
+    const copy = underwaterCopy(frame, "en");
+    expect(frame.depth.state).toBe("dropout");
+    expect(frame.depth.soundingM).toBeNull();
+    expect(copy.depth).toBe("Sensor dropout");
+    expect(copy.depth).not.toMatch(/\d/);
+    expect(copy.swing).not.toMatch(/\d/);
+    expect(copy.pilotFoot).toContain("2.1");
+  });
+
+  it("scales the 2.1 m pilot foot under the published draft inside the hologram column", () => {
+    const frame = shippedFrame();
+    const drawn = diagram(frame);
+    const scale = verticalScale();
+    expect(drawn.keelDepthM).toBeCloseTo(PUBLISHED_DRAFT_M * scale, 12);
+    expect(drawn.pilotFootEndDepthM - drawn.keelDepthM).toBeCloseTo(PILOT_FOOT_M * scale, 12);
+    expect(drawn.pilotFootEndDepthM).toBeCloseTo(COLUMN_M, 12);
+    expect(frame.draftM).toBe(PUBLISHED_DRAFT_M);
+  });
+
+  it("keeps the swing ring inside the table", () => {
+    const width = 1.6;
+    const depth = 1.0;
+    const inset = insetFromCenter(width, depth);
+    expect(inset.x).toBeCloseTo(INSET_X_M, 12);
+    expect(inset.south).toBeCloseTo(INSET_SOUTH_M, 12);
+    expect(Math.abs(inset.x) + RING_SYMBOL_M).toBeLessThan(width / 2);
+    expect(Math.abs(inset.south) + RING_SYMBOL_M).toBeLessThan(depth / 2);
+    const ring = ringSamples(RING_SYMBOL_M, 48);
+    expect(ring).toHaveLength(49);
+    expect(ring[0][0]).toBeCloseTo(RING_SYMBOL_M, 9);
+    expect(ring[48][0]).toBeCloseTo(ring[0][0], 9);
+    expect(ring[48][1]).toBeCloseTo(ring[0][1], 9);
+    for (const [x, z] of ring) expect(Math.hypot(x, z)).toBeCloseTo(RING_SYMBOL_M, 9);
+  });
+});

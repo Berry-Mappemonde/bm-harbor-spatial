@@ -1,0 +1,86 @@
+import { DoubleSide } from "three";
+import { Html } from "@react-three/drei";
+import { tokens } from "../data/loadBundle";
+import { diagram, insetFromCenter, shippedFrame, underwaterCopy, type UnderwaterCopy } from "./underwaterView";
+
+const T = tokens.dimensions.table;
+const C = tokens.chart_palette;
+const P = tokens.panel_palette;
+
+const frame = shippedFrame();
+const copy = underwaterCopy(frame, "en");
+const drawn = diagram(frame);
+
+/** Cross-section hung under the near edge of the holographic table, plus the diagram ring on the waterline. */
+export function UnderwaterTable() {
+  const inset = insetFromCenter(T.width_m, T.depth_m);
+  const keel = drawn.keelDepthM;
+  const foot = drawn.pilotFootEndDepthM - keel;
+  const dropout = frame.depth.state === "dropout";
+  return (
+    <group position={[inset.x, -inset.south, 0]} raycast={() => null}>
+      <mesh position={[0.1, 0, drawn.pilotFootEndDepthM / 2]}>
+        <boxGeometry args={[0.07, 0.045, drawn.pilotFootEndDepthM]} />
+        <meshStandardMaterial color={C.sky.hex} transparent opacity={0.45} roughness={0.2} metalness={0.1} />
+      </mesh>
+      <mesh position={[0.1, 0, keel / 2]}>
+        <boxGeometry args={[0.09, 0.02, keel]} />
+        <meshStandardMaterial color={C.bezel.hex} roughness={0.45} metalness={0.35} />
+      </mesh>
+      <mesh position={[0.1, 0, keel + foot / 2]}>
+        <boxGeometry args={[0.11, 0.028, foot]} />
+        <meshStandardMaterial color={P.success.hex} emissive={P.success.hex} emissiveIntensity={0.45} roughness={0.4} />
+      </mesh>
+      <mesh position={[0, 0, 0.004]} rotation={[0, 0, 0]}>
+        <ringGeometry args={[drawn.ringRadiusM * 0.86, drawn.ringRadiusM, 64]} />
+        <meshBasicMaterial
+          color={dropout || drawn.ringDropout ? C.glow_amber.hex : C.sky_strong.hex}
+          transparent
+          opacity={0.95}
+          side={DoubleSide}
+          toneMapped={false}
+        />
+      </mesh>
+      {dropout &&
+        [0.25, 0.5, 0.75].map((t) => (
+          <mesh key={t} position={[0.1, 0, keel + foot * t]} rotation={[0, 0.4, 0]}>
+            <boxGeometry args={[0.13, 0.008, 0.004]} />
+            <meshBasicMaterial color={C.glow_amber.hex} transparent opacity={0.9} toneMapped={false} />
+          </mesh>
+        ))}
+      <Html position={[0.2, 0.02, 0.02]} zIndexRange={[34, 0]} style={{ pointerEvents: "none" }}>
+        <Readout copy={copy} />
+      </Html>
+    </group>
+  );
+}
+
+function Readout({ copy }: { copy: UnderwaterCopy }) {
+  return (
+    <div
+      data-testid="underwater-view"
+      data-pilot-foot-m="2.1"
+      data-swing-name="AnchorSwing"
+      data-depth-state={frame.depth.state}
+      data-swing-state={frame.swing.state}
+      style={{
+        transform: "translate(8px, -40%)",
+        width: 168,
+        padding: "8px 10px",
+        borderRadius: 8,
+        background: "rgb(15 23 42 / 0.92)",
+        border: `1px solid ${C.sky.hex}`,
+        color: C.text.hex,
+        fontFamily: "Manrope, sans-serif",
+        lineHeight: 1.35,
+      }}
+    >
+      <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: C.sky.hex }}>{copy.title}</div>
+      <div data-testid="pilot-foot" style={{ fontSize: 13, fontWeight: 700 }}>{copy.pilotFoot}</div>
+      <div style={{ fontSize: 12, color: C.muted.hex }}>{copy.draft}</div>
+      <div data-testid="sensor-dropout" style={{ fontSize: 12, fontWeight: 700, color: C.glow_amber.hex }}>{copy.depth}</div>
+      <div data-testid="anchor-swing" style={{ fontSize: 13, fontWeight: 700 }}>{copy.swingName}</div>
+      <div style={{ fontSize: 12, fontWeight: 700, color: C.glow_amber.hex }}>{copy.swing}</div>
+    </div>
+  );
+}
