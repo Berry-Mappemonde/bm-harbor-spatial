@@ -59,7 +59,7 @@ function Readout({ copy }: { copy: UnderwaterCopy }) {
   return (
     <div
       data-testid="underwater-view"
-      data-pilot-foot-m="2.1"
+      data-pilot-foot-m={String(frame.pilotFootM)}
       data-swing-name="AnchorSwing"
       data-depth-state={frame.depth.state}
       data-swing-state={frame.swing.state}
