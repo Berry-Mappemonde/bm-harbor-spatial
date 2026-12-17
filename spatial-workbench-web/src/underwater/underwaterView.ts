@@ -12,11 +12,15 @@ export const PUBLISHED_LOA_M = 13.9;
 
 /** Hologram thickness of the water column (draft + pilot foot), in table metres. Not 1:1 with the water. */
 export const COLUMN_M = 0.22;
-/** Diagram ring on the table. Not a room-scale swinging radius. Metres, when known, stay in the label. */
+/** Diagram ring beside the table. Not a room-scale swinging radius. Metres, when known, stay in the label. */
 export const RING_SYMBOL_M = 0.09;
-/** North-west of the chart centre, inside the table and clear of the near lip. South is positive. */
-export const INSET_X_M = -0.42;
-export const INSET_SOUTH_M = 0.12;
+/**
+ * The diagram sits beside the chart, off the map: left of the table, past the bezel, so it never reads as a
+ * place on the chart and never covers a chart label. Gap between the bezel and the ring, in metres.
+ */
+export const SIDE_GAP_M = 0.06;
+/** North of the table centre (south is positive), clear of the near-edge harbour labels. */
+export const SIDE_SOUTH_M = -0.18;
 
 export type SensorState = "live" | "dropout";
 export type Lang = "en" | "fr";
@@ -44,6 +48,8 @@ export interface UnderwaterFrame {
 
 export interface UnderwaterCopy {
   title: string;
+  /** The diagram is a symbol beside the chart, not a place or a scale on it. */
+  diagramNote: string;
   pilotFoot: string;
   draft: string;
   depth: string;
@@ -105,11 +111,19 @@ export function diagram(frame: UnderwaterFrame): Diagram {
   };
 }
 
-/** East offset and south offset from the table centre. South is positive. */
-export function insetFromCenter(widthM: number, depthM: number): { x: number; south: number } {
-  const x = Math.min(widthM / 2 - RING_SYMBOL_M, Math.max(-widthM / 2 + RING_SYMBOL_M, INSET_X_M));
-  const south = Math.min(depthM / 2 - RING_SYMBOL_M, Math.max(-depthM / 2 + RING_SYMBOL_M, INSET_SOUTH_M));
+/**
+ * Centre of the diagram ring, as an east offset and a south offset from the table centre (south is positive).
+ * Always outside the chart: west of the left bezel by SIDE_GAP_M plus the ring radius.
+ */
+export function sideAnchor(widthM: number, depthM: number, bezelM: number): { x: number; south: number } {
+  const x = -(widthM / 2 + Math.max(0, bezelM) + SIDE_GAP_M + RING_SYMBOL_M);
+  const south = Math.min(depthM / 2 - RING_SYMBOL_M, Math.max(-depthM / 2 + RING_SYMBOL_M, SIDE_SOUTH_M));
   return { x, south };
+}
+
+/** True when a ring of RING_SYMBOL_M at the anchor stays clear of the chart and its bezel. */
+export function offChart(anchor: { x: number; south: number }, widthM: number, bezelM: number): boolean {
+  return Math.abs(anchor.x) - RING_SYMBOL_M >= widthM / 2 + Math.max(0, bezelM);
 }
 
 /** At least one decimal, two when the published figure needs it (1.65 stays 1.65, not 1.6). */
@@ -131,6 +145,7 @@ export function underwaterCopy(frame: UnderwaterFrame, lang: Lang): UnderwaterCo
     : dropout;
   return {
     title: lang === "fr" ? "Vue sous-marine" : "Underwater",
+    diagramNote: lang === "fr" ? "Schéma, pas à l'échelle" : "Diagram, not to scale",
     pilotFoot: lang === "fr" ? `Pied de pilote ${formatMetres(frame.pilotFootM, lang)}` : `Pilot foot ${formatMetres(frame.pilotFootM, lang)}`,
     draft: lang === "fr" ? `Tirant d'eau ${formatMetres(frame.draftM, lang)}` : `Draft ${formatMetres(frame.draftM, lang)}`,
     depth,

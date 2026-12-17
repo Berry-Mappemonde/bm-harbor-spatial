@@ -1,33 +1,36 @@
 import { DoubleSide } from "three";
 import { Html } from "@react-three/drei";
 import { tokens } from "../data/loadBundle";
-import { diagram, insetFromCenter, shippedFrame, underwaterCopy, type UnderwaterCopy } from "./underwaterView";
+import { diagram, shippedFrame, sideAnchor, underwaterCopy, type UnderwaterCopy } from "./underwaterView";
 
 const T = tokens.dimensions.table;
 const C = tokens.chart_palette;
 const P = tokens.panel_palette;
 
+/** The water column stands just outside the ring, away from the table. */
+const COL_X = -0.15;
+
 const frame = shippedFrame();
 const copy = underwaterCopy(frame, "en");
 const drawn = diagram(frame);
 
-/** Cross-section hung under the near edge of the holographic table, plus the diagram ring on the waterline. */
+/** Diagram beside the holographic table (left of the bezel, off the chart): water column and AnchorSwing ring. */
 export function UnderwaterTable() {
-  const inset = insetFromCenter(T.width_m, T.depth_m);
+  const inset = sideAnchor(T.width_m, T.depth_m, T.bezel_m);
   const keel = drawn.keelDepthM;
   const foot = drawn.pilotFootEndDepthM - keel;
   const dropout = frame.depth.state === "dropout";
   return (
     <group position={[inset.x, -inset.south, 0]} raycast={() => null}>
-      <mesh position={[0.1, 0, drawn.pilotFootEndDepthM / 2]}>
+      <mesh position={[COL_X, 0, drawn.pilotFootEndDepthM / 2]}>
         <boxGeometry args={[0.07, 0.045, drawn.pilotFootEndDepthM]} />
         <meshStandardMaterial color={C.sky.hex} transparent opacity={0.45} roughness={0.2} metalness={0.1} />
       </mesh>
-      <mesh position={[0.1, 0, keel / 2]}>
+      <mesh position={[COL_X, 0, keel / 2]}>
         <boxGeometry args={[0.09, 0.02, keel]} />
         <meshStandardMaterial color={C.bezel.hex} roughness={0.45} metalness={0.35} />
       </mesh>
-      <mesh position={[0.1, 0, keel + foot / 2]}>
+      <mesh position={[COL_X, 0, keel + foot / 2]}>
         <boxGeometry args={[0.11, 0.028, foot]} />
         <meshStandardMaterial color={P.success.hex} emissive={P.success.hex} emissiveIntensity={0.45} roughness={0.4} />
       </mesh>
@@ -43,12 +46,12 @@ export function UnderwaterTable() {
       </mesh>
       {dropout &&
         [0.25, 0.5, 0.75].map((t) => (
-          <mesh key={t} position={[0.1, 0, keel + foot * t]} rotation={[0, 0.4, 0]}>
+          <mesh key={t} position={[COL_X, 0, keel + foot * t]} rotation={[0, 0.4, 0]}>
             <boxGeometry args={[0.13, 0.008, 0.004]} />
             <meshBasicMaterial color={C.glow_amber.hex} transparent opacity={0.9} toneMapped={false} />
           </mesh>
         ))}
-      <Html position={[0.2, 0.02, 0.02]} zIndexRange={[34, 0]} style={{ pointerEvents: "none" }}>
+      <Html position={[0, drawn.ringRadiusM + 0.03, 0.02]} zIndexRange={[34, 0]} style={{ pointerEvents: "none" }}>
         <Readout copy={copy} />
       </Html>
     </group>
@@ -64,8 +67,10 @@ function Readout({ copy }: { copy: UnderwaterCopy }) {
       data-depth-state={frame.depth.state}
       data-swing-state={frame.swing.state}
       style={{
-        transform: "translate(8px, -40%)",
-        width: 168,
+        // Above the ring, opening away from the table, so the box stays beside the chart, never on it
+        // (it no longer covers the gap label at Ajaccio, nor sits on the route at corridor scale).
+        transform: "translate(-100%, -100%)",
+        width: 196,
         padding: "8px 10px",
         borderRadius: 8,
         background: "rgb(15 23 42 / 0.92)",
@@ -76,6 +81,7 @@ function Readout({ copy }: { copy: UnderwaterCopy }) {
       }}
     >
       <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: C.sky.hex }}>{copy.title}</div>
+      <div data-testid="diagram-note" style={{ fontSize: 11, color: C.muted.hex, marginBottom: 2 }}>{copy.diagramNote}</div>
       <div data-testid="pilot-foot" style={{ fontSize: 13, fontWeight: 700 }}>{copy.pilotFoot}</div>
       <div style={{ fontSize: 12, color: C.muted.hex }}>{copy.draft}</div>
       <div data-testid="sensor-dropout" style={{ fontSize: 12, fontWeight: 700, color: C.glow_amber.hex }}>{copy.depth}</div>

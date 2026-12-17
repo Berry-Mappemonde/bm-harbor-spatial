@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   COLUMN_M,
-  INSET_SOUTH_M,
-  INSET_X_M,
+  SIDE_GAP_M,
+  SIDE_SOUTH_M,
   PILOT_FOOT_M,
   PUBLISHED_DRAFT_M,
   PUBLISHED_LOA_M,
@@ -10,9 +10,10 @@ import {
   anchorSwing,
   diagram,
   frameFor,
-  insetFromCenter,
+  offChart,
   ringSamples,
   shippedFrame,
+  sideAnchor,
   underwaterCopy,
   verticalScale,
 } from "./underwaterView";
@@ -79,14 +80,20 @@ describe("underwater view", () => {
     expect(frame.draftM).toBe(PUBLISHED_DRAFT_M);
   });
 
-  it("keeps the swing ring inside the table", () => {
+  it("puts the diagram beside the table, off the chart and its bezel", () => {
     const width = 1.6;
     const depth = 1.0;
-    const inset = insetFromCenter(width, depth);
-    expect(inset.x).toBeCloseTo(INSET_X_M, 12);
-    expect(inset.south).toBeCloseTo(INSET_SOUTH_M, 12);
-    expect(Math.abs(inset.x) + RING_SYMBOL_M).toBeLessThan(width / 2);
+    const bezel = 0.04;
+    const inset = sideAnchor(width, depth, bezel);
+    expect(inset.x).toBeCloseTo(-(width / 2 + bezel + SIDE_GAP_M + RING_SYMBOL_M), 12);
+    expect(inset.south).toBeCloseTo(SIDE_SOUTH_M, 12);
+    expect(offChart(inset, width, bezel)).toBe(true);
+    expect(Math.abs(inset.x) - RING_SYMBOL_M).toBeGreaterThan(width / 2 + bezel);
     expect(Math.abs(inset.south) + RING_SYMBOL_M).toBeLessThan(depth / 2);
+    expect(underwaterCopy(shippedFrame(), "en").diagramNote).toBe("Diagram, not to scale");
+    expect(underwaterCopy(shippedFrame(), "fr").diagramNote).toBe("Schéma, pas à l'échelle");
+    // The old on-chart inset (-0.42, 0.12) is not off the chart.
+    expect(offChart({ x: -0.42, south: 0.12 }, width, bezel)).toBe(false);
     const ring = ringSamples(RING_SYMBOL_M, 48);
     expect(ring).toHaveLength(49);
     expect(ring[0][0]).toBeCloseTo(RING_SYMBOL_M, 9);
