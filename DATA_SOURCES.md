@@ -27,3 +27,15 @@ maintainer. **The private Blue-Intelligence-V3 repository was not accessed.**
 
 "Flanders Marine Institute (2023). Maritime Boundaries Geodatabase: Maritime Boundaries and Exclusive Economic Zones (200NM), version 12.
 Marine Regions, https://www.marineregions.org/. CC-BY 4.0." — shown in the app's **Official sources & EEZ** panel.
+
+## Example values (underwater view)
+
+The underwater view (`spatial-workbench-web/src/underwater/`, `pico-android/.../underwater/`) uses three fixed figures. None comes from the bundle or from a measurement, and no source is claimed for them here.
+
+| Figure | Value | Status | Shown as |
+|---|---|---|---|
+| Pilot foot | 2.1 m | Target simulation margin under the keel, set by Clément Filisetti for the simulation | « Pilot foot 2.1 m (target simulation margin) » / « Pied de pilote 2,1 m (marge cible de simulation) », neutral colour |
+| Draft | 1.65 m | Generic example value for a 46 ft cruising catamaran, not the expedition boat. Same figure as `godot/scripts/boat_spec.gd` in Berry-Mappemonde/bm-sail-immersive | « Example values: generic 46 ft catamaran, not the expedition boat » / « Valeurs d'exemple : catamaran générique de 46 pieds, pas le bateau de l'expédition » |
+| LOA | 13.9 m | Same as the draft row | Same label |
+
+The offline bundle has no depth sounder and no rode channel, so the view shows « No depth data (offline bundle) » / « Sonde absente (données hors ligne) » and « No rode data (offline bundle) » / « Longueur de mouillage absente (données hors ligne) » in a neutral colour, and computes no swinging radius. « Sensor dropout » / « Perte de capteur » (amber) is kept for a sensor that exists and stops giving a usable value. Depth and rode are never invented.
