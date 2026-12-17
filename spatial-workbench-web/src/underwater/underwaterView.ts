@@ -4,8 +4,9 @@
  * Draft 1.65 m and LOA 13.9 m are EXAMPLE VALUES for a generic 46 ft cruising catamaran (the same figures as
  * godot/scripts/boat_spec.gd in Berry-Mappemonde/bm-sail-immersive). They are not the expedition boat, no
  * source is cited for them in this repository (see DATA_SOURCES.md), and the readout labels them as examples.
- * The offline chart bundle has no sounding and no rode, so those channels ship as sensor dropout.
- * A dropout never invents a depth or a swinging radius.
+ * The offline chart bundle has no depth sounder and no rode channel, so those channels ship as "absent"
+ * ("No depth data (offline bundle)"), not as a fault. "Sensor dropout" is kept for a sensor that exists and
+ * stops giving a usable value. Neither state invents a depth or a swinging radius.
  */
 
 export const PILOT_FOOT_M = 2.1;
@@ -24,7 +25,8 @@ export const SIDE_GAP_M = 0.06;
 /** North of the table centre (south is positive), clear of the near-edge harbour labels. */
 export const SIDE_SOUTH_M = -0.18;
 
-export type SensorState = "live" | "dropout";
+/** live: a usable value; dropout: a sensor exists but its value is missing or unusable; absent: no sensor. */
+export type SensorState = "live" | "dropout" | "absent";
 export type Lang = "en" | "fr";
 
 export interface AnchorSwing {
@@ -73,32 +75,39 @@ function finiteLength(value: number | null): value is number {
   return value != null && Number.isFinite(value) && value >= 0;
 }
 
-/** Swinging circle: published LOA plus the rode. Missing rode is sensor dropout, and no radius is produced. */
-export function anchorSwing(loaM: number, rodeM: number | null): AnchorSwing {
+/** Swinging circle: LOA plus the rode. No rode channel is absent; a bad rode value is dropout. No radius either way. */
+export function anchorSwing(loaM: number, rodeM: number | null, sensorPresent = true): AnchorSwing {
+  if (!sensorPresent) return { loaM, rodeM: null, radiusM: null, state: "absent" };
   if (!(loaM > 0) || !Number.isFinite(loaM) || !finiteLength(rodeM)) {
     return { loaM, rodeM: null, radiusM: null, state: "dropout" };
   }
   return { loaM, rodeM, radiusM: loaM + rodeM, state: "live" };
 }
 
-export function depthReading(soundingM: number | null): DepthReading {
+export function depthReading(soundingM: number | null, sensorPresent = true): DepthReading {
+  if (!sensorPresent) return { soundingM: null, state: "absent" };
   if (!finiteLength(soundingM)) return { soundingM: null, state: "dropout" };
   return { soundingM, state: "live" };
 }
 
-export function frameFor(soundingM: number | null, rodeM: number | null): UnderwaterFrame {
+export interface Sensors {
+  depth: boolean;
+  rode: boolean;
+}
+
+export function frameFor(soundingM: number | null, rodeM: number | null, sensors: Sensors = { depth: true, rode: true }): UnderwaterFrame {
   return {
     pilotFootM: PILOT_FOOT_M,
     draftM: EXAMPLE_DRAFT_M,
     loaM: EXAMPLE_LOA_M,
-    depth: depthReading(soundingM),
-    swing: anchorSwing(EXAMPLE_LOA_M, rodeM),
+    depth: depthReading(soundingM, sensors.depth),
+    swing: anchorSwing(EXAMPLE_LOA_M, rodeM, sensors.rode),
   };
 }
 
-/** Shipped chart: no depth sensor and no rode in the bundle. */
+/** Shipped chart: the offline bundle has no depth sounder and no rode channel. */
 export function shippedFrame(): UnderwaterFrame {
-  return frameFor(null, null);
+  return frameFor(null, null, { depth: false, rode: false });
 }
 
 export function verticalScale(): number {
@@ -142,12 +151,14 @@ export function formatMetres(value: number, lang: Lang): string {
 
 export function underwaterCopy(frame: UnderwaterFrame, lang: Lang): UnderwaterCopy {
   const dropout = lang === "fr" ? "Perte de capteur" : "Sensor dropout";
+  const noDepth = lang === "fr" ? "Sonde absente (données hors ligne)" : "No depth data (offline bundle)";
+  const noRode = lang === "fr" ? "Longueur de mouillage absente (données hors ligne)" : "No rode data (offline bundle)";
   const depth = frame.depth.state === "live" && frame.depth.soundingM != null
     ? (lang === "fr" ? `Sonde ${formatMetres(frame.depth.soundingM, lang)}` : `Depth ${formatMetres(frame.depth.soundingM, lang)}`)
-    : dropout;
+    : frame.depth.state === "absent" ? noDepth : dropout;
   const swing = frame.swing.state === "live" && frame.swing.radiusM != null
     ? (lang === "fr" ? `Cercle d'évitage ${formatMetres(frame.swing.radiusM, lang)}` : `Swing circle ${formatMetres(frame.swing.radiusM, lang)}`)
-    : dropout;
+    : frame.swing.state === "absent" ? noRode : dropout;
   return {
     title: lang === "fr" ? "Vue sous-marine" : "Underwater",
     diagramNote: lang === "fr" ? "Schéma, pas à l'échelle" : "Diagram, not to scale",

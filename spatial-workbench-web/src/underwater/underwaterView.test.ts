@@ -41,19 +41,26 @@ describe("underwater view", () => {
     expect(fr.exampleNote).toBe("Valeurs d'exemple : catamaran générique de 46 pieds, pas le bateau de l'expédition");
   });
 
-  it("names the swing circle AnchorSwing and drops the radius when the rode is missing", () => {
+  it("shows no depth data, not a sensor fault, on the offline bundle (no sounder, no rode)", () => {
     const frame = shippedFrame();
-    expect(frame.swing.state).toBe("dropout");
+    expect(frame.depth.state).toBe("absent");
+    expect(frame.swing.state).toBe("absent");
+    expect(frame.depth.soundingM).toBeNull();
     expect(frame.swing.radiusM).toBeNull();
     expect(frame.swing.rodeM).toBeNull();
     const en = underwaterCopy(frame, "en");
     const fr = underwaterCopy(frame, "fr");
     expect(en.swingName).toBe("AnchorSwing");
     expect(fr.swingName).toBe("AnchorSwing");
-    expect(en.swing).toBe("Sensor dropout");
-    expect(fr.swing).toBe("Perte de capteur");
-    expect(en.swing).not.toMatch(/\d/);
-    expect(diagram(frame).ringDropout).toBe(true);
+    expect(en.depth).toBe("No depth data (offline bundle)");
+    expect(fr.depth).toBe("Sonde absente (données hors ligne)");
+    expect(en.swing).toBe("No rode data (offline bundle)");
+    expect(fr.swing).toBe("Longueur de mouillage absente (données hors ligne)");
+    for (const line of [en.depth, en.swing, fr.depth, fr.swing]) {
+      expect(line).not.toMatch(/\d/);
+      expect(line).not.toMatch(/dropout|Perte de capteur/);
+    }
+    expect(diagram(frame).ringDropout).toBe(false);
     expect(diagram(frame).ringRadiusM).toBe(RING_SYMBOL_M);
   });
 
@@ -66,7 +73,7 @@ describe("underwater view", () => {
     expect(copy.depth).toBe("Depth 8.0 m");
   });
 
-  it("treats a bad rode or sounding as sensor dropout and shows no invented number", () => {
+  it("keeps sensor dropout for a sensor that exists and returns a bad rode or sounding, with no invented number", () => {
     for (const rode of [null, -1, Number.NaN, Number.POSITIVE_INFINITY]) {
       const swing = anchorSwing(EXAMPLE_LOA_M, rode);
       expect(swing.state).toBe("dropout");

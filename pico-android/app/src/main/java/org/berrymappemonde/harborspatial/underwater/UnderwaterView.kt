@@ -11,8 +11,9 @@ import kotlin.math.sin
  * Draft 1.65 m and LOA 13.9 m are EXAMPLE VALUES for a generic 46 ft cruising catamaran (the same figures as
  * godot/scripts/boat_spec.gd in Berry-Mappemonde/bm-sail-immersive). They are not the expedition boat, no
  * source is cited for them in this repository (see DATA_SOURCES.md), and the readout labels them as examples.
- * The offline chart bundle has no sounding and no rode, so those channels ship as sensor dropout.
- * A dropout never invents a depth or a swinging radius.
+ * The offline chart bundle has no depth sounder and no rode channel, so those channels ship as ABSENT
+ * ("No depth data (offline bundle)"), not as a fault. "Sensor dropout" is kept for a sensor that exists and
+ * stops giving a usable value. Neither state invents a depth or a swinging radius.
  */
 
 const val PILOT_FOOT_M = 2.1
@@ -28,7 +29,8 @@ const val RING_SYMBOL_M = 0.09
 const val INSET_X_M = -0.42
 const val INSET_SOUTH_M = 0.12
 
-enum class SensorState { LIVE, DROPOUT }
+/** LIVE: a usable value; DROPOUT: a sensor exists but its value is missing or unusable; ABSENT: no sensor. */
+enum class SensorState { LIVE, DROPOUT, ABSENT }
 
 data class AnchorSwing(
     val loaM: Double,
@@ -69,29 +71,36 @@ data class Diagram(
 
 private fun finiteLength(value: Double?): Boolean = value != null && !value.isNaN() && value != Double.POSITIVE_INFINITY && value != Double.NEGATIVE_INFINITY && value >= 0.0
 
-/** Swinging circle: published LOA plus the rode. Missing rode is sensor dropout, and no radius is produced. */
-fun anchorSwing(loaM: Double, rodeM: Double?): AnchorSwing {
+/** Swinging circle: LOA plus the rode. No rode channel is ABSENT; a bad rode value is DROPOUT. No radius either way. */
+fun anchorSwing(loaM: Double, rodeM: Double?, sensorPresent: Boolean = true): AnchorSwing {
+    if (!sensorPresent) return AnchorSwing(loaM, null, null, SensorState.ABSENT)
     if (!(loaM > 0.0) || loaM.isNaN() || !finiteLength(rodeM)) {
         return AnchorSwing(loaM, null, null, SensorState.DROPOUT)
     }
     return AnchorSwing(loaM, rodeM, loaM + rodeM!!, SensorState.LIVE)
 }
 
-fun depthReading(soundingM: Double?): DepthReading {
+fun depthReading(soundingM: Double?, sensorPresent: Boolean = true): DepthReading {
+    if (!sensorPresent) return DepthReading(null, SensorState.ABSENT)
     if (!finiteLength(soundingM)) return DepthReading(null, SensorState.DROPOUT)
     return DepthReading(soundingM, SensorState.LIVE)
 }
 
-fun frameFor(soundingM: Double?, rodeM: Double?): UnderwaterFrame = UnderwaterFrame(
+fun frameFor(
+    soundingM: Double?,
+    rodeM: Double?,
+    depthSensor: Boolean = true,
+    rodeSensor: Boolean = true,
+): UnderwaterFrame = UnderwaterFrame(
     pilotFootM = PILOT_FOOT_M,
     draftM = EXAMPLE_DRAFT_M,
     loaM = EXAMPLE_LOA_M,
-    depth = depthReading(soundingM),
-    swing = anchorSwing(EXAMPLE_LOA_M, rodeM),
+    depth = depthReading(soundingM, depthSensor),
+    swing = anchorSwing(EXAMPLE_LOA_M, rodeM, rodeSensor),
 )
 
-/** Shipped chart: no depth sensor and no rode in the bundle. */
-fun shippedFrame(): UnderwaterFrame = frameFor(null, null)
+/** Shipped chart: the offline bundle has no depth sounder and no rode channel. */
+fun shippedFrame(): UnderwaterFrame = frameFor(null, null, depthSensor = false, rodeSensor = false)
 
 fun verticalScale(): Double = COLUMN_M / (EXAMPLE_DRAFT_M + PILOT_FOOT_M)
 
@@ -131,14 +140,16 @@ fun formatMetres(value: Double, lang: String): String {
 fun underwaterCopy(frame: UnderwaterFrame, lang: String): UnderwaterCopy {
     val fr = lang == "fr"
     val dropout = if (fr) "Perte de capteur" else "Sensor dropout"
+    val noDepth = if (fr) "Sonde absente (données hors ligne)" else "No depth data (offline bundle)"
+    val noRode = if (fr) "Longueur de mouillage absente (données hors ligne)" else "No rode data (offline bundle)"
     val depth = if (frame.depth.state == SensorState.LIVE && frame.depth.soundingM != null) {
         val metres = formatMetres(frame.depth.soundingM, lang)
         if (fr) "Sonde $metres" else "Depth $metres"
-    } else dropout
+    } else if (frame.depth.state == SensorState.ABSENT) noDepth else dropout
     val swing = if (frame.swing.state == SensorState.LIVE && frame.swing.radiusM != null) {
         val metres = formatMetres(frame.swing.radiusM, lang)
         if (fr) "Cercle d'évitage $metres" else "Swing circle $metres"
-    } else dropout
+    } else if (frame.swing.state == SensorState.ABSENT) noRode else dropout
     return UnderwaterCopy(
         title = if (fr) "Vue sous-marine" else "Underwater",
         pilotFoot = if (fr) {

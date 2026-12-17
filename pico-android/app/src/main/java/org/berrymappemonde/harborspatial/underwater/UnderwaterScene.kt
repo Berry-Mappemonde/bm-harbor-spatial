@@ -7,6 +7,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -51,7 +52,7 @@ private fun UnderwaterScene(layout: SceneLayout) {
     val readout = with(density) {
         IntSize(
             (0.34f * oneMetreDp.value).dp.roundToPx(),
-            (0.28f * oneMetreDp.value).dp.roundToPx(),
+            (0.40f * oneMetreDp.value).dp.roundToPx(),
         )
     }
     val entities = remember(layout) { UnderwaterEntities(layout, frame) }
@@ -75,10 +76,17 @@ private fun UnderwaterScene(layout: SceneLayout) {
     )
 }
 
+private fun toneFor(state: SensorState): Color = when (state) {
+    SensorState.DROPOUT -> Harbor.amber
+    SensorState.ABSENT -> Harbor.fg3
+    SensorState.LIVE -> Harbor.fg
+}
+
 @Composable
 private fun UnderwaterReadout(copy: UnderwaterCopy, frame: UnderwaterFrame) {
-    val depthColor = if (frame.depth.state == SensorState.DROPOUT) Harbor.amber else Harbor.fg
-    val swingColor = if (frame.swing.state == SensorState.DROPOUT) Harbor.amber else Harbor.fg
+    // Amber only for a sensor that stops; no sensor at all is a neutral state, not a fault.
+    val depthColor = toneFor(frame.depth.state)
+    val swingColor = toneFor(frame.swing.state)
     Column(Modifier.background(Harbor.panel, RoundedCornerShape(10.dp)).padding(10.dp)) {
         HText(copy.title, Harbor.type.title, Harbor.text)
         // Target margin, not a measurement: neutral text, never the READY green.
@@ -116,7 +124,11 @@ private class UnderwaterEntities(private val layout: SceneLayout, private val fr
         slab(x + 0.02f, z0 + end / 2f, 0.16f, end, water)
         bar(x + 0.02f, z0, z0 + keel, 0.028f, ChartPalette.BEZEL, 0.008f)
         bar(x + 0.02f, z0 + keel, z0 + end, 0.036f, ChartPalette.MUTED, 0.010f)
-        val ringColor = if (drawn.ringDropout) ChartPalette.GLOW_AMBER or 0xFF000000 else ChartPalette.SKY_STRONG
+        val ringColor = when {
+            drawn.ringDropout -> ChartPalette.GLOW_AMBER or 0xFF000000
+            frame.swing.state == SensorState.ABSENT -> ChartPalette.MUTED
+            else -> ChartPalette.SKY_STRONG
+        }
         ring(x, z0, drawn.ringRadiusM.toFloat(), ringColor)
         if (frame.depth.state == SensorState.DROPOUT) {
             val amber = ChartPalette.GLOW_AMBER or 0xFF000000

@@ -1,7 +1,7 @@
 import { DoubleSide } from "three";
 import { Html } from "@react-three/drei";
 import { tokens } from "../data/loadBundle";
-import { diagram, shippedFrame, sideAnchor, underwaterCopy, type UnderwaterCopy } from "./underwaterView";
+import { diagram, shippedFrame, sideAnchor, underwaterCopy, type SensorState, type UnderwaterCopy } from "./underwaterView";
 
 const T = tokens.dimensions.table;
 const C = tokens.chart_palette;
@@ -18,7 +18,9 @@ export function UnderwaterTable() {
   const inset = sideAnchor(T.width_m, T.depth_m, T.bezel_m);
   const keel = drawn.keelDepthM;
   const foot = drawn.pilotFootEndDepthM - keel;
+  // Amber only for a sensor that stops; no sensor at all is a neutral state, not a fault.
   const dropout = frame.depth.state === "dropout";
+  const ringColor = drawn.ringDropout || dropout ? C.glow_amber.hex : frame.swing.state === "absent" ? C.muted.hex : C.sky_strong.hex;
   return (
     <group position={[inset.x, -inset.south, 0]} raycast={() => null}>
       <mesh position={[COL_X, 0, drawn.pilotFootEndDepthM / 2]}>
@@ -37,7 +39,7 @@ export function UnderwaterTable() {
       <mesh position={[0, 0, 0.004]} rotation={[0, 0, 0]}>
         <ringGeometry args={[drawn.ringRadiusM * 0.86, drawn.ringRadiusM, 64]} />
         <meshBasicMaterial
-          color={dropout || drawn.ringDropout ? C.glow_amber.hex : C.sky_strong.hex}
+          color={ringColor}
           transparent
           opacity={0.95}
           side={DoubleSide}
@@ -58,6 +60,11 @@ export function UnderwaterTable() {
   );
 }
 
+/** Amber for a dropout (a sensor that stopped), muted for no sensor, plain text for a live value. */
+function toneFor(state: SensorState): string {
+  return state === "dropout" ? C.glow_amber.hex : state === "absent" ? C.muted.hex : C.text.hex;
+}
+
 function Readout({ copy }: { copy: UnderwaterCopy }) {
   return (
     <div
@@ -69,7 +76,7 @@ function Readout({ copy }: { copy: UnderwaterCopy }) {
       style={{
         // Above the ring, opening away from the table, so the box stays beside the chart, never on it
         // (it no longer covers the gap label at Ajaccio, nor sits on the route at corridor scale).
-        transform: "translate(-100%, -100%)",
+        transform: "translate(calc(-100% - 16px), -100%)",
         width: 196,
         padding: "8px 10px",
         borderRadius: 8,
@@ -89,9 +96,9 @@ function Readout({ copy }: { copy: UnderwaterCopy }) {
         </div>
         <div style={{ fontSize: 10.5, lineHeight: 1.3 }}>{copy.exampleNote}</div>
       </div>
-      <div data-testid="sensor-dropout" style={{ fontSize: 12, fontWeight: 700, color: C.glow_amber.hex }}>{copy.depth}</div>
+      <div data-testid="depth-line" data-state={frame.depth.state} style={{ fontSize: 12, fontWeight: 700, color: toneFor(frame.depth.state) }}>{copy.depth}</div>
       <div data-testid="anchor-swing" style={{ fontSize: 13, fontWeight: 700 }}>{copy.swingName}</div>
-      <div style={{ fontSize: 12, fontWeight: 700, color: C.glow_amber.hex }}>{copy.swing}</div>
+      <div data-testid="swing-line" data-state={frame.swing.state} style={{ fontSize: 12, fontWeight: 700, color: toneFor(frame.swing.state) }}>{copy.swing}</div>
     </div>
   );
 }

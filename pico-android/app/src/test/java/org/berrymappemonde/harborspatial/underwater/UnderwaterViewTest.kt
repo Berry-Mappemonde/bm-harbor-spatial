@@ -33,20 +33,27 @@ class UnderwaterViewTest {
     }
 
     @Test
-    fun anchorSwingDropsOutWithoutARode() {
+    fun offlineBundleShowsNoDepthDataNotASensorFault() {
         val frame = shippedFrame()
-        assertEquals(SensorState.DROPOUT, frame.swing.state)
+        assertEquals(SensorState.ABSENT, frame.depth.state)
+        assertEquals(SensorState.ABSENT, frame.swing.state)
+        assertNull(frame.depth.soundingM)
         assertNull(frame.swing.radiusM)
         assertNull(frame.swing.rodeM)
         val en = underwaterCopy(frame, "en")
         val fr = underwaterCopy(frame, "fr")
         assertEquals("AnchorSwing", en.swingName)
         assertEquals("AnchorSwing", fr.swingName)
-        assertEquals("Sensor dropout", en.swing)
-        assertEquals("Perte de capteur", fr.swing)
-        assertFalse(en.swing.any { it.isDigit() })
+        assertEquals("No depth data (offline bundle)", en.depth)
+        assertEquals("Sonde absente (données hors ligne)", fr.depth)
+        assertEquals("No rode data (offline bundle)", en.swing)
+        assertEquals("Longueur de mouillage absente (données hors ligne)", fr.swing)
+        for (line in listOf(en.depth, en.swing, fr.depth, fr.swing)) {
+            assertFalse(line.any { it.isDigit() })
+            assertFalse(line.contains("dropout") || line.contains("Perte de capteur"))
+        }
         val drawn = diagram(frame)
-        assertTrue(drawn.ringDropout)
+        assertFalse(drawn.ringDropout)
         assertEquals(RING_SYMBOL_M, drawn.ringRadiusM, 0.0)
     }
 
