@@ -1,0 +1,141 @@
+<style>
+:root { color-scheme: light dark; font-family:system-ui,sans-serif }
+body { max-width:72rem; margin:auto; padding:1.5rem; color:CanvasText; background:Canvas }
+article { padding:1rem; border:1px solid #778a92; border-radius:.5rem; margin:.75rem 0 }
+nav, .actions { display:flex; flex-wrap:wrap; gap:.75rem; align-items:end }
+input,select,button,textarea {font:inherit;padding:.45rem;max-width:100%;box-sizing:border-box}
+label {display:grid;gap:.25rem} textarea {width:min(100%,45rem)}
+article dl { display:grid; grid-template-columns:minmax(6rem,9rem) 1fr; gap:.3rem }
+dd {margin:0;overflow-wrap:anywhere} [hidden]{display:none!important}
+@media print {nav,.actions,#status {display:none} article{break-inside:avoid}}
+</style>
+<nav aria-label="Filter citations">
+<label>Find a record or source<input id="query" type="search"></label>
+<label>Role<select id="role"><option value="">All records</option><option>primary</option><option>hidden</option></select></label>
+<label>Review progress<select id="progress"><option value="">Any</option><option value="pending">Pending</option><option value="reviewed">Reviewed</option></select></label>
+<button id="reset" type="button">Reset filters</button>
+</nav>
+<p id="count" role="status"></p>
+<div class="actions">
+<button id="save" type="button">Save review notes</button>
+<label>Open saved notes<input type="file" id="restore" accept=".json,application/json"></label>
+<button id="print" type="button">Print filtered register</button>
+</div>
+<p id="status" role="status"></p>
+<div id="citations"></div>
+<script type="application/json" id="packet">__PACKET__</script>
+<script>
+"use strict";
+const packet = JSON.parse(document.querySelector("#packet").textContent);
+const element = id => document.getElementById(id);
+const cards = [];
+const notes = new Map();
+const status = message => {element("status").textContent = message};
+function make(tag, text) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function identity(row) {
+  return JSON.stringify([row.port,row.role,row.record_id,row.source_url]);
+}
+function active(card) {
+  const term = element("query").value.trim().toLowerCase();
+  const role = element("role").value;
+  const progress = element("progress").value;
+  return (!role || role === card.row.role)
+    && (!progress || progress === (card.check.checked ? "reviewed" : "pending"))
+    && card.search.includes(term);
+}
+function filter() {
+  let visible = 0;
+  for (const card of cards) {
+    card.article.hidden = !active(card);
+    if (!card.article.hidden) visible++;
+  }
+  element("count").textContent = visible + " of " + cards.length + " citations shown";
+}
+function update(card) {
+  const note = {reviewed:card.check.checked, text:card.note.value};
+  if (note.reviewed || note.text) notes.set(card.key,note);
+  else notes.delete(card.key);
+  status("Notes edited. Save a copy to keep this review.");
+  filter();
+}
+function appendCard(row) {
+  const article = make("article");
+  article.append(make("h2", row.port + " · " + (row.record || "Missing record")));
+  article.append(make("p", row.role + " · " + (row.domain || "No source domain")));
+  if (row.issue) article.append(make("strong",row.issue));
+  const detail = make("details");
+  detail.append(make("summary","Record and source details"));
+  const list = make("dl");
+  for (const [field,value] of Object.entries(row)) {
+    list.append(make("dt",field.replaceAll("_"," ")),make("dd",value === null || value === "" ? "—" : String(value)));
+  }
+  detail.append(list);
+  const mark = make("label");
+  const check = make("input");
+  check.type = "checkbox";
+  mark.append(check,document.createTextNode("Citation reviewed"));
+  mark.style.display = "inline-flex";
+  const label = make("label","Reviewer notes");
+  const note = make("textarea");
+  note.rows = 2;
+  label.append(note);
+  article.append(detail,mark,label);
+  element("citations").append(article);
+  const card = {article,check,note,row,key:identity(row),search:Object.values(row).join(" ").toLowerCase()};
+  cards.push(card);
+  check.addEventListener("change",()=>update(card));
+  note.addEventListener("input",()=>update(card));
+}
+function save() {
+  const report = {schema:"harbor-citation-notes/1",bundle:packet.hash,notes:Object.fromEntries(notes)};
+  const url = URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"}));
+  const link = make("a");
+  link.href = url;
+  link.download = "harbor-source-notes-" + packet.reference + ".json";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  status("Saved " + notes.size + " citation annotations.");
+}
+async function restore(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (data.schema !== "harbor-citation-notes/1" || data.bundle !== packet.hash)
+      throw Error("The notes belong to a different register.");
+    if (!data.notes || typeof data.notes !== "object" || Array.isArray(data.notes))
+      throw Error("Invalid notes file.");
+    const allowed = new Set(cards.map(card=>card.key));
+    const entries = Object.entries(data.notes);
+    for (const [key,note] of entries) {
+      if (!allowed.has(key) || !note || typeof note.text !== "string" || typeof note.reviewed !== "boolean")
+        throw Error("Invalid citation annotation.");
+    }
+    if (notes.size && !window.confirm("Replace the current review notes with the saved copy?")) return;
+    notes.clear();
+    for (const [key,note] of entries) notes.set(key,note);
+    for (const card of cards) {
+      const note = notes.get(card.key);
+      card.check.checked = note?.reviewed ?? false;
+      card.note.value = note?.text ?? "";
+    }
+    filter();
+    status("Opened " + entries.length + " citation annotations.");
+  } catch (error) {status(error.message)}
+  finally {event.target.value = ""}
+}
+for (const row of packet.rows) appendCard(row);
+for (const id of ["role","progress","query"]) element(id).addEventListener("input",filter);
+element("save").addEventListener("click",save);
+element("restore").addEventListener("change",restore);
+element("print").addEventListener("click",()=>window.print());
+element("reset").addEventListener("click",()=>{
+  for (const id of ["role","progress","query"]) element(id).value = "";
+  filter();
+});
+filter();
+</script>

@@ -3,6 +3,8 @@ import { useStore } from "../state/store";
 import { formatDate, hostOf, titleOf } from "../domain/format";
 import { REASON_LABELS, type Evaluation, type Verdict } from "../domain/harborEvaluator";
 import { statusColor } from "../theme";
+import * as React from "react";
+import { EvidenceLab } from "../lab/EvidenceLab";
 import type { Bundle, Escale, Zone } from "../data/bundleSchema";
 
 function PanelHeader({ icon, title }: { icon: React.ReactNode; title: string }) {
@@ -32,6 +34,11 @@ function ZoneLine({ label, zone, testId }: { label: string; zone: Zone | null; t
 }
 
 export function OfficialSourcesPanel({ escale }: { escale: Escale }) {
+  const [labOpen, setLabOpen] = React.useState(false);
+  const bundle = useStore((s) => s.data?.bundle);
+  if (bundle && labOpen) {
+    return <EvidenceLab port={escale} bundle={bundle} close={() => setLabOpen(false)} />;
+  }
   const rec = escale.primary_record;
   const hidden = escale.hidden_records;
   const place = rec ? [rec.name, rec.zone_name].filter(Boolean).join(", ") : "";
@@ -41,6 +48,8 @@ export function OfficialSourcesPanel({ escale }: { escale: Escale }) {
   return (
     <div data-testid="panel-official-sources" className="spatial-panel w-full overflow-hidden rounded-[14px] border border-m-line bg-m-panel text-left">
       <PanelHeader icon={<ScanSearch className="size-4 text-m-accent-fg" aria-hidden="true" />} title="Official sources & EEZ" />
+      <button type="button" className="ml-5 mt-2 rounded-full border border-sky-300/40 px-3 py-1 text-sm font-semibold text-sky-200 hover:border-sky-300"
+        disabled={!bundle} onClick={() => setLabOpen(true)}>Evidence lab</button>
       <section className="space-y-3 px-5 py-3" data-testid="place-clearance" aria-labelledby="clearance-title">
         <div className="flex items-start gap-3">
           <ShieldCheck className="mt-0.5 size-5 shrink-0 text-m-accent-fg" aria-hidden="true" />
@@ -134,12 +143,12 @@ function Gauge({ value, review, block, max }: { value: number; review: number; b
 function Metric({ label, value, band, testId, gauge }: { label: string; value: string; band: { verdict: Verdict; text: string }; testId: string; gauge?: React.ReactNode }) {
   return (
     <div className="py-1">
-      <div className="flex items-baseline gap-3">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className="w-[86px] shrink-0 text-[14px] text-m-fg3">{label}</span>
-        <span data-testid={`${testId}-value`} className="text-[17px] font-bold tabular-nums text-m-fg">
+        <span data-testid={`${testId}-value`} className="whitespace-nowrap text-[17px] font-bold tabular-nums text-m-fg">
           {value}
         </span>
-        <span data-testid={`${testId}-band`} className="ml-auto flex items-center gap-1.5 text-[14px] text-m-fg2">
+        <span data-testid={`${testId}-band`} className="ml-auto flex shrink-0 items-center gap-1.5 text-[14px] text-m-fg2">
           <Chip verdict={band.verdict} /> {band.text}
         </span>
       </div>

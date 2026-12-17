@@ -12,6 +12,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.draw.clipToBounds
@@ -247,6 +248,11 @@ private fun ClearanceSection(e: Escale, locale: Locale) {
 fun DetailPanel(e: Escale, ev: Evaluation, bundle: Bundle, onBack: () -> Unit) {
     val language = LocalContext.current.resources.configuration.locales[0].language
     val locale = panelLocale(language)
+    var labOpen by remember(e.id) { mutableStateOf(false) }
+    if (labOpen) {
+        EvidenceLabPanel(bundle, e, locale) { labOpen = false }
+        return
+    }
     var open by remember(e.id) { mutableIntStateOf(0) } // 0 = diagnosis, 1 = clearance, -1 = both closed
     Column(
         Modifier.fillMaxSize()
@@ -282,6 +288,7 @@ fun DetailPanel(e: Escale, ev: Evaluation, bundle: Bundle, onBack: () -> Unit) {
             if (open == 0) DiagnosisSection(e, ev, bundle)
             SectionHeader(stringResource(R.string.section_clearance), open == 1) { open = if (open == 1) -1 else 1 }
             if (open == 1) ClearanceSection(e, locale)
+            SectionHeader(if (language == "fr") "Atelier des preuves" else "Evidence lab", false) { labOpen = true }
         }
         Button(
             onClick = onBack,

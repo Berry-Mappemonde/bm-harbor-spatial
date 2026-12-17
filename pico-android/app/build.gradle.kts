@@ -50,6 +50,8 @@ android {
     }
     kotlinOptions { jvmTarget = "11" }
     buildFeatures { compose = true }
+    sourceSets["main"].assets.srcDir("../../shared/evidence_lab")
+    sourceSets["test"].resources.srcDir("../../shared/evidence_lab")
     testOptions { unitTests.isReturnDefaultValues = true }
 }
 

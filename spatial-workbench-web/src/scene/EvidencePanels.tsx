@@ -6,6 +6,7 @@ import { useStore } from "../state/store";
 import { tokens } from "../data/loadBundle";
 import { OfficialSourcesPanel, SpatialDiagnosisPanel } from "../ui/panels";
 import { FatLine } from "./mapPrimitives";
+import { useCompactEvidence } from "../ui/CompactEvidence";
 import { useTable } from "./TableContext";
 
 const P = tokens.dimensions.panel;
@@ -18,6 +19,7 @@ export function EvidencePanels() {
   const data = useStore((s) => s.data)!;
   const target = useStore((s) => s.target);
   const { camera } = useThree();
+  const compact = useCompactEvidence();
   const { matrix, D, shiftNear } = useTable();
   const group = useRef<Group>(null);
   const [leader, setLeader] = useState<[number, number, number][] | null>(null);
@@ -41,7 +43,9 @@ export function EvidencePanels() {
       [place.x, place.y, place.z],
       [bottom.x, bottom.y, bottom.z],
     ]);
-  }, [escale, camera, place]);
+  }, [escale, camera, place, compact]);
+
+  if (compact) return null;
 
   const pxW = Math.round(P.width_m * P.css_px_per_m);
   const factor = 400 / P.css_px_per_m;

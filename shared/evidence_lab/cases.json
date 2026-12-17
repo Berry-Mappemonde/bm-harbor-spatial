@@ -1,0 +1,435 @@
+[
+  {
+    "id": "chart-record",
+    "group": "record",
+    "title": {
+      "en": "Chart record",
+      "fr": "Fiche de la carte"
+    },
+    "brief": {
+      "en": "Start with the record used on this chart.",
+      "fr": "Commencez par la fiche utilisée sur cette carte."
+    },
+    "changes": {}
+  },
+  {
+    "id": "alternate-record",
+    "group": "record",
+    "title": {
+      "en": "Alternate record",
+      "fr": "Autre fiche"
+    },
+    "brief": {
+      "en": "Inspect the first hidden alternative for this stop.",
+      "fr": "Examinez la première fiche masquée de cette escale."
+    },
+    "changes": {
+      "record": "alternate"
+    }
+  },
+  {
+    "id": "no-official-record",
+    "group": "record",
+    "title": {
+      "en": "No official record",
+      "fr": "Aucune fiche officielle"
+    },
+    "brief": {
+      "en": "Remove the record from this exercise.",
+      "fr": "Retirez la fiche de cet exercice."
+    },
+    "changes": {
+      "record": "none"
+    }
+  },
+  {
+    "id": "pending-validation",
+    "group": "record",
+    "title": {
+      "en": "Pending validation",
+      "fr": "Validation en attente"
+    },
+    "brief": {
+      "en": "Keep the source and location but withdraw validation.",
+      "fr": "Conservez la source et la position et retirez la validation."
+    },
+    "changes": {
+      "validation": "no"
+    }
+  },
+  {
+    "id": "validation-completed",
+    "group": "record",
+    "title": {
+      "en": "Validation completed",
+      "fr": "Validation terminée"
+    },
+    "brief": {
+      "en": "Mark the current record validated. Check which other issues survive.",
+      "fr": "Validez la fiche et observez les autres motifs éventuels."
+    },
+    "changes": {
+      "validation": "yes"
+    }
+  },
+  {
+    "id": "validate-the-alternative",
+    "group": "record",
+    "title": {
+      "en": "Validate the alternative",
+      "fr": "Valider l’autre fiche"
+    },
+    "brief": {
+      "en": "Apply validation to the hidden record and compare its location.",
+      "fr": "Validez la fiche masquée puis comparez sa position."
+    },
+    "changes": {
+      "record": "alternate",
+      "validation": "yes"
+    }
+  },
+  {
+    "id": "same-position",
+    "group": "position",
+    "title": {
+      "en": "Same position",
+      "fr": "Même position"
+    },
+    "brief": {
+      "en": "Model a zero distance between the stop and official record.",
+      "fr": "Simulez une distance nulle entre l’escale et la fiche."
+    },
+    "changes": {
+      "distance": "zero"
+    }
+  },
+  {
+    "id": "just-inside-review",
+    "group": "position",
+    "title": {
+      "en": "Just inside review",
+      "fr": "Juste avant la révision"
+    },
+    "brief": {
+      "en": "Place the record ten metres inside the review limit.",
+      "fr": "Placez la fiche dix mètres en deçà du seuil de révision."
+    },
+    "changes": {
+      "distance": "review_below"
+    }
+  },
+  {
+    "id": "at-the-review-limit",
+    "group": "position",
+    "title": {
+      "en": "At the review limit",
+      "fr": "Au seuil de révision"
+    },
+    "brief": {
+      "en": "Set the exact distance equal to the first distance threshold.",
+      "fr": "Réglez la distance exacte au premier seuil."
+    },
+    "changes": {
+      "distance": "review"
+    }
+  },
+  {
+    "id": "at-the-blocking-limit",
+    "group": "position",
+    "title": {
+      "en": "At the blocking limit",
+      "fr": "Au seuil de blocage"
+    },
+    "brief": {
+      "en": "Set the exact gap equal to the upper distance limit.",
+      "fr": "Réglez l’écart exactement au seuil supérieur."
+    },
+    "changes": {
+      "distance": "block"
+    }
+  },
+  {
+    "id": "ten-metres-farther",
+    "group": "position",
+    "title": {
+      "en": "Ten metres farther",
+      "fr": "Dix mètres plus loin"
+    },
+    "brief": {
+      "en": "Move ten metres beyond the blocking threshold. Compare the rounded distance.",
+      "fr": "Dépassez le seuil de blocage de dix mètres. Comparez la distance arrondie."
+    },
+    "changes": {
+      "distance": "block_above"
+    }
+  },
+  {
+    "id": "match-the-zones",
+    "group": "position",
+    "title": {
+      "en": "Match the zones",
+      "fr": "Faire concorder les zones"
+    },
+    "brief": {
+      "en": "Assign the record the same zone ID as the stop.",
+      "fr": "Attribuez à la fiche le même identifiant de zone que l’escale."
+    },
+    "changes": {
+      "zone": "match"
+    }
+  },
+  {
+    "id": "unknown-stop-zone",
+    "group": "position",
+    "title": {
+      "en": "Unknown stop zone",
+      "fr": "Zone d’escale inconnue"
+    },
+    "brief": {
+      "en": "Remove the zone assignment from the planned stop.",
+      "fr": "Retirez la zone attribuée à l’escale prévue."
+    },
+    "changes": {
+      "zone": "unknown"
+    }
+  },
+  {
+    "id": "close-across-a-boundary",
+    "group": "position",
+    "title": {
+      "en": "Close across a boundary",
+      "fr": "Proximité de part et d’autre"
+    },
+    "brief": {
+      "en": "Bring the record close to the stop while keeping different zone IDs.",
+      "fr": "Rapprochez la fiche de l’escale en conservant deux zones différentes."
+    },
+    "changes": {
+      "distance": "zero",
+      "zone": "different"
+    }
+  },
+  {
+    "id": "same-day-extraction",
+    "group": "age",
+    "title": {
+      "en": "Same-day extraction",
+      "fr": "Extraction du jour"
+    },
+    "brief": {
+      "en": "Use the reference day as the source extraction day.",
+      "fr": "Utilisez le jour de référence comme date d’extraction."
+    },
+    "changes": {
+      "age": "today"
+    }
+  },
+  {
+    "id": "last-fresh-day",
+    "group": "age",
+    "title": {
+      "en": "Last fresh day",
+      "fr": "Dernier jour avant révision"
+    },
+    "brief": {
+      "en": "Use the last whole day before the source needs review.",
+      "fr": "Utilisez le dernier jour entier avant la révision de la source."
+    },
+    "changes": {
+      "age": "review_before"
+    }
+  },
+  {
+    "id": "first-review-day",
+    "group": "age",
+    "title": {
+      "en": "First review day",
+      "fr": "Premier jour de révision"
+    },
+    "brief": {
+      "en": "Set the age to the first whole day that reaches the review limit.",
+      "fr": "Réglez l’âge au premier jour entier atteignant le seuil de révision."
+    },
+    "changes": {
+      "age": "review"
+    }
+  },
+  {
+    "id": "final-review-day",
+    "group": "age",
+    "title": {
+      "en": "Final review day",
+      "fr": "Dernier jour de révision"
+    },
+    "brief": {
+      "en": "Set the age to the last whole day within the blocking limit.",
+      "fr": "Réglez l’âge au dernier jour entier avant expiration."
+    },
+    "changes": {
+      "age": "block"
+    }
+  },
+  {
+    "id": "first-expired-day",
+    "group": "age",
+    "title": {
+      "en": "First expired day",
+      "fr": "Premier jour après expiration"
+    },
+    "brief": {
+      "en": "Pass the upper age limit by one whole day.",
+      "fr": "Dépassez la limite d’âge d’un jour entier."
+    },
+    "changes": {
+      "age": "expired"
+    }
+  },
+  {
+    "id": "future-timestamp",
+    "group": "age",
+    "title": {
+      "en": "Future timestamp",
+      "fr": "Date dans le futur"
+    },
+    "brief": {
+      "en": "Move extraction one day later than the chart reference.",
+      "fr": "Placez l’extraction un jour après la référence de la carte."
+    },
+    "changes": {
+      "age": "future"
+    }
+  },
+  {
+    "id": "unreadable-timestamp",
+    "group": "age",
+    "title": {
+      "en": "Unreadable timestamp",
+      "fr": "Date illisible"
+    },
+    "brief": {
+      "en": "Keep the record but remove its usable extraction time.",
+      "fr": "Conservez la fiche sans horodatage exploitable."
+    },
+    "changes": {
+      "age": "invalid"
+    }
+  },
+  {
+    "id": "spatial-correction-only",
+    "group": "combined",
+    "title": {
+      "en": "Spatial correction only",
+      "fr": "Correction spatiale seule"
+    },
+    "brief": {
+      "en": "Correct the position and zone while keeping an expired source.",
+      "fr": "Corrigez position et zone en gardant une source expirée."
+    },
+    "changes": {
+      "zone": "match",
+      "distance": "zero",
+      "age": "expired"
+    }
+  },
+  {
+    "id": "fresh-but-far-away",
+    "group": "combined",
+    "title": {
+      "en": "Fresh but far away",
+      "fr": "Récente et éloignée"
+    },
+    "brief": {
+      "en": "Refresh a source whose record lies beyond the distance limit.",
+      "fr": "Actualisez une source située au-delà de la limite de distance."
+    },
+    "changes": {
+      "age": "today",
+      "distance": "block_above"
+    }
+  },
+  {
+    "id": "two-review-boundaries",
+    "group": "combined",
+    "title": {
+      "en": "Two review boundaries",
+      "fr": "Deux seuils de révision"
+    },
+    "brief": {
+      "en": "Put distance and age exactly at their review thresholds.",
+      "fr": "Réglez distance et âge à leurs seuils de révision."
+    },
+    "changes": {
+      "age": "review",
+      "distance": "review",
+      "zone": "match"
+    }
+  },
+  {
+    "id": "conflicting-zone-and-date",
+    "group": "combined",
+    "title": {
+      "en": "Conflicting zone and date",
+      "fr": "Zone et date incohérentes"
+    },
+    "brief": {
+      "en": "Combine an unknown stop zone with a future extraction.",
+      "fr": "Combinez une zone inconnue avec une extraction future."
+    },
+    "changes": {
+      "zone": "unknown",
+      "age": "future"
+    }
+  },
+  {
+    "id": "fresh-alternative",
+    "group": "combined",
+    "title": {
+      "en": "Fresh alternative",
+      "fr": "Autre fiche actualisée"
+    },
+    "brief": {
+      "en": "Recheck the alternative without changing its validation.",
+      "fr": "Revérifiez l’autre fiche en conservant sa validation."
+    },
+    "changes": {
+      "record": "alternate",
+      "age": "today"
+    }
+  },
+  {
+    "id": "all-checks-repaired",
+    "group": "combined",
+    "title": {
+      "en": "All checks repaired",
+      "fr": "Toutes les vérifications corrigées"
+    },
+    "brief": {
+      "en": "Use a validated, recent, colocated record with a matching zone.",
+      "fr": "Utilisez une fiche validée, récente, au même endroit et dans la même zone."
+    },
+    "changes": {
+      "record": "primary",
+      "age": "today",
+      "distance": "zero",
+      "zone": "match",
+      "validation": "yes"
+    }
+  },
+  {
+    "id": "different-issue-same-verdict",
+    "group": "combined",
+    "title": {
+      "en": "Different issue, same verdict",
+      "fr": "Autre motif, même verdict"
+    },
+    "brief": {
+      "en": "Use a validated record with an expired source and a zone discrepancy.",
+      "fr": "Utilisez une fiche validée avec source expirée et zones différentes."
+    },
+    "changes": {
+      "age": "expired",
+      "zone": "different",
+      "validation": "yes"
+    }
+  }
+]
