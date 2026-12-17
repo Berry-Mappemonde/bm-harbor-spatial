@@ -83,7 +83,8 @@ private fun UnderwaterReadout(copy: UnderwaterCopy, frame: UnderwaterFrame) {
         HText(copy.title, Harbor.type.title, Harbor.text)
         // Target margin, not a measurement: neutral text, never the READY green.
         HText(copy.pilotFoot, Harbor.type.body, Harbor.text)
-        HText(copy.draft, Harbor.type.meta, Harbor.fg2)
+        HText("${copy.draft} · ${copy.loa}", Harbor.type.meta, Harbor.fg3)
+        HText(copy.exampleNote, Harbor.type.meta, Harbor.fg3)
         HText(copy.depth, Harbor.type.body, depthColor)
         HText(copy.swingName, Harbor.type.body, Harbor.fg)
         HText(copy.swing, Harbor.type.meta, swingColor)

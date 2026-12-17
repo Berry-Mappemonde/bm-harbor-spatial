@@ -4,8 +4,8 @@ import {
   SIDE_GAP_M,
   SIDE_SOUTH_M,
   PILOT_FOOT_M,
-  PUBLISHED_DRAFT_M,
-  PUBLISHED_LOA_M,
+  EXAMPLE_DRAFT_M,
+  EXAMPLE_LOA_M,
   RING_SYMBOL_M,
   anchorSwing,
   diagram,
@@ -29,6 +29,18 @@ describe("underwater view", () => {
     expect(underwaterCopy(frame, "fr").draft).toBe("Tirant d'eau 1,65 m");
   });
 
+  it("labels draft 1.65 m and LOA 13.9 m as generic example values, not the expedition boat", () => {
+    const frame = shippedFrame();
+    expect(frame.draftM).toBe(EXAMPLE_DRAFT_M);
+    expect(frame.loaM).toBe(EXAMPLE_LOA_M);
+    const en = underwaterCopy(frame, "en");
+    const fr = underwaterCopy(frame, "fr");
+    expect(en.loa).toBe("LOA 13.9 m");
+    expect(fr.loa).toBe("Longueur 13,9 m");
+    expect(en.exampleNote).toBe("Example values: generic 46 ft catamaran, not the expedition boat");
+    expect(fr.exampleNote).toBe("Valeurs d'exemple : catamaran générique de 46 pieds, pas le bateau de l'expédition");
+  });
+
   it("names the swing circle AnchorSwing and drops the radius when the rode is missing", () => {
     const frame = shippedFrame();
     expect(frame.swing.state).toBe("dropout");
@@ -46,9 +58,9 @@ describe("underwater view", () => {
   });
 
   it("computes the swinging radius as LOA plus rode when the sensor is live", () => {
-    const swing = anchorSwing(PUBLISHED_LOA_M, 20);
+    const swing = anchorSwing(EXAMPLE_LOA_M, 20);
     expect(swing.state).toBe("live");
-    expect(swing.radiusM).toBeCloseTo(PUBLISHED_LOA_M + 20, 9);
+    expect(swing.radiusM).toBeCloseTo(EXAMPLE_LOA_M + 20, 9);
     const copy = underwaterCopy(frameFor(8, 20), "en");
     expect(copy.swing).toBe("Swing circle 33.9 m");
     expect(copy.depth).toBe("Depth 8.0 m");
@@ -56,7 +68,7 @@ describe("underwater view", () => {
 
   it("treats a bad rode or sounding as sensor dropout and shows no invented number", () => {
     for (const rode of [null, -1, Number.NaN, Number.POSITIVE_INFINITY]) {
-      const swing = anchorSwing(PUBLISHED_LOA_M, rode);
+      const swing = anchorSwing(EXAMPLE_LOA_M, rode);
       expect(swing.state).toBe("dropout");
       expect(swing.radiusM).toBeNull();
     }
@@ -74,10 +86,10 @@ describe("underwater view", () => {
     const frame = shippedFrame();
     const drawn = diagram(frame);
     const scale = verticalScale();
-    expect(drawn.keelDepthM).toBeCloseTo(PUBLISHED_DRAFT_M * scale, 12);
+    expect(drawn.keelDepthM).toBeCloseTo(EXAMPLE_DRAFT_M * scale, 12);
     expect(drawn.pilotFootEndDepthM - drawn.keelDepthM).toBeCloseTo(PILOT_FOOT_M * scale, 12);
     expect(drawn.pilotFootEndDepthM).toBeCloseTo(COLUMN_M, 12);
-    expect(frame.draftM).toBe(PUBLISHED_DRAFT_M);
+    expect(frame.draftM).toBe(EXAMPLE_DRAFT_M);
   });
 
   it("puts the diagram beside the table, off the chart and its bezel", () => {

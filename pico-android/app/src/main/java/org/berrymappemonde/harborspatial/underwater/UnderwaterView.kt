@@ -8,15 +8,16 @@ import kotlin.math.sin
  * Underwater hologram on the chart table (brief P1).
  * Pilot foot is the target simulation margin under the keel (2.1 m, the value Clément set for the simulation).
  * It is a target, not a measured clearance, so it is drawn in a neutral colour, never in Status.READY.
- * Draft and LOA are the published figures of the generic 46 ft cruising catamaran
- * (boat_spec: draft 1.65 m, LOA 13.9 m). They are scale only.
+ * Draft 1.65 m and LOA 13.9 m are EXAMPLE VALUES for a generic 46 ft cruising catamaran (the same figures as
+ * godot/scripts/boat_spec.gd in Berry-Mappemonde/bm-sail-immersive). They are not the expedition boat, no
+ * source is cited for them in this repository (see DATA_SOURCES.md), and the readout labels them as examples.
  * The offline chart bundle has no sounding and no rode, so those channels ship as sensor dropout.
  * A dropout never invents a depth or a swinging radius.
  */
 
 const val PILOT_FOOT_M = 2.1
-const val PUBLISHED_DRAFT_M = 1.65
-const val PUBLISHED_LOA_M = 13.9
+const val EXAMPLE_DRAFT_M = 1.65
+const val EXAMPLE_LOA_M = 13.9
 
 /** Hologram thickness of the water column (draft + pilot foot), in table metres. Not 1:1 with the water. */
 const val COLUMN_M = 0.22
@@ -51,6 +52,9 @@ data class UnderwaterCopy(
     val title: String,
     val pilotFoot: String,
     val draft: String,
+    val loa: String,
+    /** Says that draft and LOA are generic example values, not the expedition boat. */
+    val exampleNote: String,
     val depth: String,
     val swingName: String,
     val swing: String,
@@ -80,16 +84,16 @@ fun depthReading(soundingM: Double?): DepthReading {
 
 fun frameFor(soundingM: Double?, rodeM: Double?): UnderwaterFrame = UnderwaterFrame(
     pilotFootM = PILOT_FOOT_M,
-    draftM = PUBLISHED_DRAFT_M,
-    loaM = PUBLISHED_LOA_M,
+    draftM = EXAMPLE_DRAFT_M,
+    loaM = EXAMPLE_LOA_M,
     depth = depthReading(soundingM),
-    swing = anchorSwing(PUBLISHED_LOA_M, rodeM),
+    swing = anchorSwing(EXAMPLE_LOA_M, rodeM),
 )
 
 /** Shipped chart: no depth sensor and no rode in the bundle. */
 fun shippedFrame(): UnderwaterFrame = frameFor(null, null)
 
-fun verticalScale(): Double = COLUMN_M / (PUBLISHED_DRAFT_M + PILOT_FOOT_M)
+fun verticalScale(): Double = COLUMN_M / (EXAMPLE_DRAFT_M + PILOT_FOOT_M)
 
 fun diagram(frame: UnderwaterFrame): Diagram {
     val scale = verticalScale()
@@ -143,6 +147,12 @@ fun underwaterCopy(frame: UnderwaterFrame, lang: String): UnderwaterCopy {
             "Pilot foot ${formatMetres(frame.pilotFootM, lang)} (target simulation margin)"
         },
         draft = if (fr) "Tirant d'eau ${formatMetres(frame.draftM, lang)}" else "Draft ${formatMetres(frame.draftM, lang)}",
+        loa = if (fr) "Longueur ${formatMetres(frame.loaM, lang)}" else "LOA ${formatMetres(frame.loaM, lang)}",
+        exampleNote = if (fr) {
+            "Valeurs d'exemple : catamaran générique de 46 pieds, pas le bateau de l'expédition"
+        } else {
+            "Example values: generic 46 ft catamaran, not the expedition boat"
+        },
         depth = depth,
         swingName = "AnchorSwing",
         swing = swing,

@@ -1,15 +1,16 @@
 /** Underwater hologram beside the chart table (brief P1).
  * Pilot foot is the target simulation margin under the keel (2.1 m, the value Clément set for the simulation).
  * It is a target, not a measured clearance, so it is drawn in a neutral colour, never in the READY green.
- * Draft and LOA are the published figures of the generic 46 ft cruising catamaran
- * (boat_spec: draft 1.65 m, LOA 13.9 m). They are scale only.
+ * Draft 1.65 m and LOA 13.9 m are EXAMPLE VALUES for a generic 46 ft cruising catamaran (the same figures as
+ * godot/scripts/boat_spec.gd in Berry-Mappemonde/bm-sail-immersive). They are not the expedition boat, no
+ * source is cited for them in this repository (see DATA_SOURCES.md), and the readout labels them as examples.
  * The offline chart bundle has no sounding and no rode, so those channels ship as sensor dropout.
  * A dropout never invents a depth or a swinging radius.
  */
 
 export const PILOT_FOOT_M = 2.1;
-export const PUBLISHED_DRAFT_M = 1.65;
-export const PUBLISHED_LOA_M = 13.9;
+export const EXAMPLE_DRAFT_M = 1.65;
+export const EXAMPLE_LOA_M = 13.9;
 
 /** Hologram thickness of the water column (draft + pilot foot), in table metres. Not 1:1 with the water. */
 export const COLUMN_M = 0.22;
@@ -53,6 +54,9 @@ export interface UnderwaterCopy {
   diagramNote: string;
   pilotFoot: string;
   draft: string;
+  loa: string;
+  /** Says that draft and LOA are generic example values, not the expedition boat. */
+  exampleNote: string;
   depth: string;
   swingName: string;
   swing: string;
@@ -85,10 +89,10 @@ export function depthReading(soundingM: number | null): DepthReading {
 export function frameFor(soundingM: number | null, rodeM: number | null): UnderwaterFrame {
   return {
     pilotFootM: PILOT_FOOT_M,
-    draftM: PUBLISHED_DRAFT_M,
-    loaM: PUBLISHED_LOA_M,
+    draftM: EXAMPLE_DRAFT_M,
+    loaM: EXAMPLE_LOA_M,
     depth: depthReading(soundingM),
-    swing: anchorSwing(PUBLISHED_LOA_M, rodeM),
+    swing: anchorSwing(EXAMPLE_LOA_M, rodeM),
   };
 }
 
@@ -98,7 +102,7 @@ export function shippedFrame(): UnderwaterFrame {
 }
 
 export function verticalScale(): number {
-  return COLUMN_M / (PUBLISHED_DRAFT_M + PILOT_FOOT_M);
+  return COLUMN_M / (EXAMPLE_DRAFT_M + PILOT_FOOT_M);
 }
 
 export function diagram(frame: UnderwaterFrame): Diagram {
@@ -151,6 +155,10 @@ export function underwaterCopy(frame: UnderwaterFrame, lang: Lang): UnderwaterCo
       ? `Pied de pilote ${formatMetres(frame.pilotFootM, lang)} (marge cible de simulation)`
       : `Pilot foot ${formatMetres(frame.pilotFootM, lang)} (target simulation margin)`,
     draft: lang === "fr" ? `Tirant d'eau ${formatMetres(frame.draftM, lang)}` : `Draft ${formatMetres(frame.draftM, lang)}`,
+    loa: lang === "fr" ? `Longueur ${formatMetres(frame.loaM, lang)}` : `LOA ${formatMetres(frame.loaM, lang)}`,
+    exampleNote: lang === "fr"
+      ? "Valeurs d'exemple : catamaran générique de 46 pieds, pas le bateau de l'expédition"
+      : "Example values: generic 46 ft catamaran, not the expedition boat",
     depth,
     swingName: "AnchorSwing",
     swing,

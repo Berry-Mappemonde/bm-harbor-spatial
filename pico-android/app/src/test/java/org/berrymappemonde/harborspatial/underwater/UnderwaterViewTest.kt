@@ -20,6 +20,19 @@ class UnderwaterViewTest {
     }
 
     @Test
+    fun draftAndLoaAreLabelledAsGenericExampleValues() {
+        val frame = shippedFrame()
+        assertEquals(EXAMPLE_DRAFT_M, frame.draftM, 0.0)
+        assertEquals(EXAMPLE_LOA_M, frame.loaM, 0.0)
+        val en = underwaterCopy(frame, "en")
+        val fr = underwaterCopy(frame, "fr")
+        assertEquals("LOA 13.9 m", en.loa)
+        assertEquals("Longueur 13,9 m", fr.loa)
+        assertEquals("Example values: generic 46 ft catamaran, not the expedition boat", en.exampleNote)
+        assertEquals("Valeurs d'exemple : catamaran générique de 46 pieds, pas le bateau de l'expédition", fr.exampleNote)
+    }
+
+    @Test
     fun anchorSwingDropsOutWithoutARode() {
         val frame = shippedFrame()
         assertEquals(SensorState.DROPOUT, frame.swing.state)
@@ -39,9 +52,9 @@ class UnderwaterViewTest {
 
     @Test
     fun swingRadiusIsLoaPlusRodeWhenTheSensorIsLive() {
-        val swing = anchorSwing(PUBLISHED_LOA_M, 20.0)
+        val swing = anchorSwing(EXAMPLE_LOA_M, 20.0)
         assertEquals(SensorState.LIVE, swing.state)
-        assertEquals(PUBLISHED_LOA_M + 20.0, swing.radiusM!!, 1e-9)
+        assertEquals(EXAMPLE_LOA_M + 20.0, swing.radiusM!!, 1e-9)
         val copy = underwaterCopy(frameFor(8.0, 20.0), "en")
         assertEquals("Swing circle 33.9 m", copy.swing)
         assertEquals("Depth 8.0 m", copy.depth)
@@ -50,7 +63,7 @@ class UnderwaterViewTest {
     @Test
     fun badRodeOrSoundingIsDropoutWithNoInventedNumber() {
         for (rode in listOf(null, -1.0, Double.NaN, Double.POSITIVE_INFINITY)) {
-            val swing = anchorSwing(PUBLISHED_LOA_M, rode)
+            val swing = anchorSwing(EXAMPLE_LOA_M, rode)
             assertEquals(SensorState.DROPOUT, swing.state)
             assertNull(swing.radiusM)
         }
@@ -69,10 +82,10 @@ class UnderwaterViewTest {
         val frame = shippedFrame()
         val drawn = diagram(frame)
         val scale = verticalScale()
-        assertEquals(PUBLISHED_DRAFT_M * scale, drawn.keelDepthM, 1e-12)
+        assertEquals(EXAMPLE_DRAFT_M * scale, drawn.keelDepthM, 1e-12)
         assertEquals(PILOT_FOOT_M * scale, drawn.pilotFootEndDepthM - drawn.keelDepthM, 1e-12)
         assertEquals(COLUMN_M, drawn.pilotFootEndDepthM, 1e-12)
-        assertEquals(PUBLISHED_DRAFT_M, frame.draftM, 0.0)
+        assertEquals(EXAMPLE_DRAFT_M, frame.draftM, 0.0)
     }
 
     @Test

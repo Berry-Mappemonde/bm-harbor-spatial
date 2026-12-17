@@ -83,7 +83,12 @@ function Readout({ copy }: { copy: UnderwaterCopy }) {
       <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: C.sky.hex }}>{copy.title}</div>
       <div data-testid="diagram-note" style={{ fontSize: 11, color: C.muted.hex, marginBottom: 2 }}>{copy.diagramNote}</div>
       <div data-testid="pilot-foot" data-tone="neutral" style={{ fontSize: 13, fontWeight: 700, color: C.text.hex }}>{copy.pilotFoot}</div>
-      <div style={{ fontSize: 12, color: C.muted.hex }}>{copy.draft}</div>
+      <div data-testid="example-values" style={{ margin: "3px 0", padding: "3px 6px", border: `1px dashed ${C.muted.hex}`, borderRadius: 6, color: C.muted.hex }}>
+        <div style={{ fontSize: 12, fontStyle: "italic" }}>
+          {copy.draft} · {copy.loa}
+        </div>
+        <div style={{ fontSize: 10.5, lineHeight: 1.3 }}>{copy.exampleNote}</div>
+      </div>
       <div data-testid="sensor-dropout" style={{ fontSize: 12, fontWeight: 700, color: C.glow_amber.hex }}>{copy.depth}</div>
       <div data-testid="anchor-swing" style={{ fontSize: 13, fontWeight: 700 }}>{copy.swingName}</div>
       <div style={{ fontSize: 12, fontWeight: 700, color: C.glow_amber.hex }}>{copy.swing}</div>
