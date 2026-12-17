@@ -6,7 +6,8 @@ import kotlin.math.sin
 
 /**
  * Underwater hologram on the chart table (brief P1).
- * Pilot foot is the required under-keel clearance shown on the table.
+ * Pilot foot is the target simulation margin under the keel (2.1 m, the value Clément set for the simulation).
+ * It is a target, not a measured clearance, so it is drawn in a neutral colour, never in Status.READY.
  * Draft and LOA are the published figures of the generic 46 ft cruising catamaran
  * (boat_spec: draft 1.65 m, LOA 13.9 m). They are scale only.
  * The offline chart bundle has no sounding and no rode, so those channels ship as sensor dropout.
@@ -136,7 +137,11 @@ fun underwaterCopy(frame: UnderwaterFrame, lang: String): UnderwaterCopy {
     } else dropout
     return UnderwaterCopy(
         title = if (fr) "Vue sous-marine" else "Underwater",
-        pilotFoot = if (fr) "Pied de pilote ${formatMetres(frame.pilotFootM, lang)}" else "Pilot foot ${formatMetres(frame.pilotFootM, lang)}",
+        pilotFoot = if (fr) {
+            "Pied de pilote ${formatMetres(frame.pilotFootM, lang)} (marge cible de simulation)"
+        } else {
+            "Pilot foot ${formatMetres(frame.pilotFootM, lang)} (target simulation margin)"
+        },
         draft = if (fr) "Tirant d'eau ${formatMetres(frame.draftM, lang)}" else "Draft ${formatMetres(frame.draftM, lang)}",
         depth = depth,
         swingName = "AnchorSwing",

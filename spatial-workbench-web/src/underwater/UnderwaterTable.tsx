@@ -5,7 +5,6 @@ import { diagram, shippedFrame, sideAnchor, underwaterCopy, type UnderwaterCopy 
 
 const T = tokens.dimensions.table;
 const C = tokens.chart_palette;
-const P = tokens.panel_palette;
 
 /** The water column stands just outside the ring, away from the table. */
 const COL_X = -0.15;
@@ -32,7 +31,8 @@ export function UnderwaterTable() {
       </mesh>
       <mesh position={[COL_X, 0, keel + foot / 2]}>
         <boxGeometry args={[0.11, 0.028, foot]} />
-        <meshStandardMaterial color={P.success.hex} emissive={P.success.hex} emissiveIntensity={0.45} roughness={0.4} />
+        {/* Target margin, not a measurement: neutral, never the READY green. */}
+        <meshStandardMaterial color={C.muted.hex} roughness={0.5} metalness={0.1} />
       </mesh>
       <mesh position={[0, 0, 0.004]} rotation={[0, 0, 0]}>
         <ringGeometry args={[drawn.ringRadiusM * 0.86, drawn.ringRadiusM, 64]} />
@@ -82,7 +82,7 @@ function Readout({ copy }: { copy: UnderwaterCopy }) {
     >
       <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: C.sky.hex }}>{copy.title}</div>
       <div data-testid="diagram-note" style={{ fontSize: 11, color: C.muted.hex, marginBottom: 2 }}>{copy.diagramNote}</div>
-      <div data-testid="pilot-foot" style={{ fontSize: 13, fontWeight: 700 }}>{copy.pilotFoot}</div>
+      <div data-testid="pilot-foot" data-tone="neutral" style={{ fontSize: 13, fontWeight: 700, color: C.text.hex }}>{copy.pilotFoot}</div>
       <div style={{ fontSize: 12, color: C.muted.hex }}>{copy.draft}</div>
       <div data-testid="sensor-dropout" style={{ fontSize: 12, fontWeight: 700, color: C.glow_amber.hex }}>{copy.depth}</div>
       <div data-testid="anchor-swing" style={{ fontSize: 13, fontWeight: 700 }}>{copy.swingName}</div>

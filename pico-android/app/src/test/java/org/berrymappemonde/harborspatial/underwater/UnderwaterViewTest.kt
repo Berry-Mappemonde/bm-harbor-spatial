@@ -9,12 +9,12 @@ import org.junit.Test
 
 class UnderwaterViewTest {
     @Test
-    fun pilotFootIs2_1Metres() {
+    fun pilotFootIs2_1MetresAsTheTargetSimulationMargin() {
         val frame = shippedFrame()
         assertEquals(2.1, frame.pilotFootM, 0.0)
         assertEquals(PILOT_FOOT_M, frame.pilotFootM, 0.0)
-        assertEquals("Pilot foot 2.1 m", underwaterCopy(frame, "en").pilotFoot)
-        assertEquals("Pied de pilote 2,1 m", underwaterCopy(frame, "fr").pilotFoot)
+        assertEquals("Pilot foot 2.1 m (target simulation margin)", underwaterCopy(frame, "en").pilotFoot)
+        assertEquals("Pied de pilote 2,1 m (marge cible de simulation)", underwaterCopy(frame, "fr").pilotFoot)
         assertEquals("Draft 1.65 m", underwaterCopy(frame, "en").draft)
         assertEquals("Tirant d'eau 1,65 m", underwaterCopy(frame, "fr").draft)
     }

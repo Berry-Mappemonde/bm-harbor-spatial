@@ -7,7 +7,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -33,7 +32,6 @@ import org.berrymappemonde.harborspatial.ui.theme.HText
 import org.berrymappemonde.harborspatial.ui.theme.Harbor
 import org.berrymappemonde.harborspatial.ui.theme.HarborTokens.ChartPalette
 import org.berrymappemonde.harborspatial.ui.theme.HarborTokens.Dimensions
-import org.berrymappemonde.harborspatial.ui.theme.HarborTokens.Status
 
 /** Second spatial view, own entities, so the chart scene file stays untouched. */
 @Composable
@@ -83,7 +81,8 @@ private fun UnderwaterReadout(copy: UnderwaterCopy, frame: UnderwaterFrame) {
     val swingColor = if (frame.swing.state == SensorState.DROPOUT) Harbor.amber else Harbor.fg
     Column(Modifier.background(Harbor.panel, RoundedCornerShape(10.dp)).padding(10.dp)) {
         HText(copy.title, Harbor.type.title, Harbor.text)
-        HText(copy.pilotFoot, Harbor.type.body, Color(Status.READY_FG))
+        // Target margin, not a measurement: neutral text, never the READY green.
+        HText(copy.pilotFoot, Harbor.type.body, Harbor.text)
         HText(copy.draft, Harbor.type.meta, Harbor.fg2)
         HText(copy.depth, Harbor.type.body, depthColor)
         HText(copy.swingName, Harbor.type.body, Harbor.fg)
@@ -115,7 +114,7 @@ private class UnderwaterEntities(private val layout: SceneLayout, private val fr
         val water = 0x667DD3FCL
         slab(x + 0.02f, z0 + end / 2f, 0.16f, end, water)
         bar(x + 0.02f, z0, z0 + keel, 0.028f, ChartPalette.BEZEL, 0.008f)
-        bar(x + 0.02f, z0 + keel, z0 + end, 0.036f, Status.READY, 0.010f)
+        bar(x + 0.02f, z0 + keel, z0 + end, 0.036f, ChartPalette.MUTED, 0.010f)
         val ringColor = if (drawn.ringDropout) ChartPalette.GLOW_AMBER or 0xFF000000 else ChartPalette.SKY_STRONG
         ring(x, z0, drawn.ringRadiusM.toFloat(), ringColor)
         if (frame.depth.state == SensorState.DROPOUT) {

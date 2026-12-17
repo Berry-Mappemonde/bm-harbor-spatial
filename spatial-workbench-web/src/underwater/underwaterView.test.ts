@@ -19,12 +19,12 @@ import {
 } from "./underwaterView";
 
 describe("underwater view", () => {
-  it("shows a pilot foot of 2.1 m", () => {
+  it("shows a pilot foot of 2.1 m as the target simulation margin", () => {
     const frame = shippedFrame();
     expect(frame.pilotFootM).toBe(PILOT_FOOT_M);
     expect(frame.pilotFootM).toBe(2.1);
-    expect(underwaterCopy(frame, "en").pilotFoot).toBe("Pilot foot 2.1 m");
-    expect(underwaterCopy(frame, "fr").pilotFoot).toBe("Pied de pilote 2,1 m");
+    expect(underwaterCopy(frame, "en").pilotFoot).toBe("Pilot foot 2.1 m (target simulation margin)");
+    expect(underwaterCopy(frame, "fr").pilotFoot).toBe("Pied de pilote 2,1 m (marge cible de simulation)");
     expect(underwaterCopy(frame, "en").draft).toBe("Draft 1.65 m");
     expect(underwaterCopy(frame, "fr").draft).toBe("Tirant d'eau 1,65 m");
   });
