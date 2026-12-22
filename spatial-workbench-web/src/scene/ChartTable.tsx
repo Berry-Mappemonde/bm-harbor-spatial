@@ -10,6 +10,7 @@ import { Beacons } from "./Beacons";
 import { HarbourLabels } from "./HarbourLabels";
 import { EvidencePanels } from "./EvidencePanels";
 import { FatLine } from "./mapPrimitives";
+import { UnderwaterTable } from "../underwater/UnderwaterTable";
 
 const T = tokens.dimensions.table;
 const MOTION = tokens.dimensions.motion;
@@ -135,6 +136,7 @@ export function ChartTable() {
         <MapLayers />
         <Beacons />
         <HarbourLabels />
+        <UnderwaterTable />
       </group>
       <EvidencePanels />
     </TableCtx.Provider>

@@ -11,6 +11,7 @@ import org.berrymappemonde.harborspatial.data.BundleLoadResult
 import org.berrymappemonde.harborspatial.data.LocalBundleLoader
 import org.berrymappemonde.harborspatial.spatial.SceneLayout
 import org.berrymappemonde.harborspatial.ui.HarborApp
+import org.berrymappemonde.harborspatial.underwater.UnderwaterTable
 
 /**
  * Single volumetric container (manifest: style = 2 Volumetric, worldscaletype = 2 Fixed). Its size is computed from
@@ -35,6 +36,7 @@ fun mainApp(scope: SpatialAppScope) =
                     depth = size.z.toFloat().metersToDp,
                 )
                 HarborApp(m)
+                UnderwaterTable()
             }
         }
     }
