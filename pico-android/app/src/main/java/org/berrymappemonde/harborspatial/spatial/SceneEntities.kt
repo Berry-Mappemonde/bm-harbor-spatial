@@ -125,6 +125,11 @@ class SceneEntities(private val layout: SceneLayout, private val data: LoadedBun
             val layer = if (e.id == "ajaccio") Layer.HARBOUR_AJACCIO else Layer.HARBOUR_MARIGOT
             val verdict = data.evaluations.getValue(e.id).verdict
             val statusArgb = when (verdict.name) { "READY" -> Status.READY; "BLOCKED" -> Status.BLOCKED; else -> Status.NEEDS_REVIEW }
+            // The tall overview beacon disappears at harbour scale. Keep the planned stop
+            // visible as a blue sphere even when no official record exists.
+            val stop = box(ChartPalette.SKY_STRONG, Vector3(1f, 1f, 1f), MeshResource.createSphere(0.012f))
+            table.addChild(stop)
+            markers += Marker(Projection.merc(e.routeStop.lon, e.routeStop.lat), stop, e.id, false)
             val rec = e.primaryRecord
             if (rec != null) {
                 val sig = e.uncertaintyProfile.sigmaXyM

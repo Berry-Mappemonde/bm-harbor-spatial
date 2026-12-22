@@ -13,6 +13,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import org.berrymappemonde.harborspatial.R
 import androidx.compose.ui.unit.dp
 import org.berrymappemonde.harborspatial.data.BundleLoadResult
 import org.berrymappemonde.harborspatial.data.LocalBundleLoader
@@ -20,16 +22,15 @@ import org.berrymappemonde.harborspatial.spatial.ChartTableScene
 import org.berrymappemonde.harborspatial.ui.theme.HText
 import org.berrymappemonde.harborspatial.ui.theme.Harbor
 
-const val SAFETY_TEXT = "Harbour-call preparation and science outreach tool — not for navigation. Does not replace official ENC charts."
-
 @Composable
-fun SafetyBanner(text: String = SAFETY_TEXT) {
+fun SafetyBanner(spatial: Boolean = false) {
+    val style = if (spatial) Harbor.type.title.copy(size = 28f, lineHeight = 36f) else Harbor.type.body
     Box(
-        Modifier.background(Color(0xE6201A05), RoundedCornerShape(10.dp))
-            .border(1.dp, Harbor.amber, RoundedCornerShape(10.dp))
+        Modifier.widthIn(max = 1180.dp).background(Color(0xFF201A05), RoundedCornerShape(10.dp))
+            .border(2.dp, Harbor.amber, RoundedCornerShape(10.dp))
             .padding(horizontal = 18.dp, vertical = 10.dp),
     ) {
-        HText(text, Harbor.type.body, Color(0xFFFDE68A))
+        HText(stringResource(R.string.safety_notice), style, Color(0xFFFDE68A))
     }
 }
 

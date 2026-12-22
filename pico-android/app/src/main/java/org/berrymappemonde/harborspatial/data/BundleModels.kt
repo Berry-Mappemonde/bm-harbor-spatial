@@ -124,6 +124,9 @@ object BundleParser {
             throw BundleException("Bundle content is incomplete: ${e.message}")
         }
         if (!Regex("""^\d{4}-\d{2}-\d{2}$""").matches(bundle.referenceDate)) throw BundleException("Bundle reference_date is malformed.")
+        if (runCatching { java.time.LocalDate.parse(bundle.referenceDate) }.isFailure) {
+            throw BundleException("Bundle reference_date is not a calendar date.")
+        }
         if (bundle.escales.map { it.id }.sorted() != listOf("ajaccio", "marigot")) {
             throw BundleException("Bundle must contain exactly the escales ajaccio and marigot.")
         }

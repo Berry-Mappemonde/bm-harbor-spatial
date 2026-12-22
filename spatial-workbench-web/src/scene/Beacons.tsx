@@ -84,6 +84,8 @@ function Beacon({ escale, verdict, showLabel }: { escale: Escale; verdict: Verdi
             data-hovered={hovered ? "true" : "false"}
             onMouseEnter={over}
             onMouseLeave={out}
+            onFocus={() => setHovered(escale.id)}
+            onBlur={() => { if (useStore.getState().hovered === escale.id) setHovered(null); }}
             onClick={() => select(escale.id)}
             className="fade-in pointer-events-auto flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-[14px] font-semibold tracking-wide"
             style={{
@@ -121,7 +123,11 @@ function Waypoints({ showLabels }: { showLabels: boolean }) {
             </mesh>
             {LABELLED_WAYPOINTS.has(w.name) && (
               <Html position={[0, 0, 0.004]} zIndexRange={[29, 20]} style={{ pointerEvents: "none" }}>
-                {showLabels && <span className="fade-in block whitespace-nowrap text-[12px] font-medium" style={{ color: C.muted.hex, transform: "translate(8px, -50%)" }}>
+                {showLabels && <span className="fade-in block whitespace-nowrap text-[12px] font-medium" style={{
+                  color: C.muted.hex,
+                  // La Rochelle sits immediately west of the Ajaccio button.
+                  transform: w.name === "La Rochelle" ? "translate(calc(-100% - 8px), -50%)" : "translate(8px, -50%)",
+                }}>
                   {w.name === "Point intermédiaire Cap Verde" ? "Cap Verde (waypoint)" : w.name}
                 </span>}
               </Html>

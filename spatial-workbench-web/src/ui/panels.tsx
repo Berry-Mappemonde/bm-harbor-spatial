@@ -1,4 +1,7 @@
-import { ArrowLeft, ShieldCheck, ScanSearch } from "lucide-react";
+import { useState } from "react";
+import { ArrowLeft, Columns2, ShieldCheck, ScanSearch } from "lucide-react";
+import { PortComparison } from "./PortComparison";
+import { comparison } from "./workbenchCopy";
 import { useStore } from "../state/store";
 import { formatDate, hostOf, titleOf } from "../domain/format";
 import { REASON_LABELS, type Evaluation, type Verdict } from "../domain/harborEvaluator";
@@ -150,12 +153,14 @@ function Metric({ label, value, band, testId, gauge }: { label: string; value: s
 
 export function SpatialDiagnosisPanel({ escale, evaluation, bundle }: { escale: Escale; evaluation: Evaluation; bundle: Bundle }) {
   const backToOverview = useStore((s) => s.backToOverview);
+  const [compare, setCompare] = useState(false);
   const th = bundle.thresholds;
   const prof = bundle.navimap_profiles.profiles[escale.uncertainty_profile.id];
   const gap = evaluation.gap_km;
   const age = evaluation.age_days;
   return (
     <div data-testid="panel-spatial-diagnosis" className="spatial-panel w-full overflow-hidden rounded-[14px] border border-m-line bg-m-panel text-left">
+      {compare ? <PortComparison bundle={bundle} current={escale.id} close={() => setCompare(false)} /> : <>
       <PanelHeader icon={<span className="size-2 rounded-full" style={{ background: statusColor(evaluation.verdict).hex }} />} title="Spatial diagnosis" />
       <div className="space-y-2.5 px-5 py-3">
         <div className="flex items-center gap-3">
@@ -193,12 +198,12 @@ export function SpatialDiagnosisPanel({ escale, evaluation, bundle }: { escale: 
           )}
           <div className="flex items-baseline gap-3 py-1">
             <span className="w-[86px] shrink-0 text-[14px] text-m-fg3">Zone match</span>
-            <span data-testid="diag-zone-match" className="text-[17px] font-bold" style={{ color: evaluation.zone_match ? statusColor("READY").fg : statusColor("BLOCKED").fg }}>
+            <span data-testid="diag-zone-match" className="text-[17px] font-bold" style={{ color: evaluation.zone_match === null ? undefined : statusColor(evaluation.zone_match ? "READY" : "BLOCKED").fg }}>
               {evaluation.zone_match === null ? "n/a" : evaluation.zone_match ? "Yes" : "No"}
             </span>
-            <span className="ml-auto text-[14px] tabular-nums text-m-fg3">
+            {evaluation.zone_match !== null && <span className="ml-auto text-[14px] tabular-nums text-m-fg3">
               stop MRGID {escale.stop_zone?.mrgid ?? "?"} {evaluation.zone_match ? "=" : "≠"} record MRGID {escale.primary_record?.mrgid ?? "?"}
-            </span>
+            </span>}
           </div>
         </div>
         {prof && (
@@ -212,6 +217,7 @@ export function SpatialDiagnosisPanel({ escale, evaluation, bundle }: { escale: 
             <div className="text-[14px] leading-[19px] text-m-fg3">Demo assignment: drives the halo only, never the verdict.</div>
           </div>
         )}
+        <div className="flex items-center justify-between gap-2">
         <button
           type="button"
           data-testid="back-to-overview-btn"
@@ -220,7 +226,12 @@ export function SpatialDiagnosisPanel({ escale, evaluation, bundle }: { escale: 
         >
           <ArrowLeft className="size-4" aria-hidden="true" /> Back to overview
         </button>
+        <button type="button" onClick={() => setCompare(true)} className="inline-flex items-center gap-2 rounded-full border border-sky-300/40 bg-sky-300/10 px-4 py-1.5 text-[15px] font-semibold text-sky-200 hover:border-sky-300">
+          <Columns2 className="size-4" aria-hidden="true" /> {comparison.title}
+        </button>
+        </div>
       </div>
+      </>}
     </div>
   );
 }

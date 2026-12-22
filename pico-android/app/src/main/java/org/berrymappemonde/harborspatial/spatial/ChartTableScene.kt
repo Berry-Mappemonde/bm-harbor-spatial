@@ -28,13 +28,14 @@ import com.pico.spatial.ui.foundation.gesture.TargetEntity
 import com.pico.spatial.ui.foundation.gesture.detectSpatialTapGesture
 import com.pico.spatial.ui.platform.metersToDp
 import org.berrymappemonde.harborspatial.data.LoadedBundle
+import org.berrymappemonde.harborspatial.domain.ReviewNotes
 import org.berrymappemonde.harborspatial.geo.Projection
 import org.berrymappemonde.harborspatial.geo.View
 import org.berrymappemonde.harborspatial.ui.SafetyBanner
 import org.berrymappemonde.harborspatial.ui.theme.HarborTokens.Dimensions
 
 private const val TAG = "HarborSpatial"
-private val LABEL_IDS = listOf("label_ajaccio", "label_marigot", "label_gap", "label_border", "panel_detail", "banner")
+private val LABEL_IDS = listOf("label_ajaccio", "label_marigot", "label_gap", "label_border", "panel_detail", "guide", "banner")
 
 /** Chart canvas on an easel in a volumetric container: corridor, beacons, animated corridor -> harbour zoom, one merged 3D detail panel in front at eye height. */
 @Composable
@@ -47,6 +48,7 @@ fun ChartTableScene(data: LoadedBundle, modifier: Modifier = Modifier) {
     var view by remember { mutableStateOf(layout.overview) }
     val progress = remember { Animatable(1f) }
     val attached = remember { HashMap<String, Entity>() }
+    var notes by remember(data) { mutableStateOf(ReviewNotes()) }
 
     // Runtime dp<->metre ratio, logged once for the emulator check (README "dp <-> metre verification").
     val oneMetreDp = 1.0f.metersToDp
@@ -65,6 +67,11 @@ fun ChartTableScene(data: LoadedBundle, modifier: Modifier = Modifier) {
     LaunchedEffect(target) {
         val to = target?.let { layout.views.getValue(it) } ?: layout.overview
         val from = view
+        // On launch the chart is already at overview. Keep its labels available immediately.
+        if (from == to) {
+            settled = target ?: "overview"
+            return@LaunchedEffect
+        }
         settled = null
         val farJump = from.s > layout.overview.s * 3 && to.s > layout.overview.s * 3 && to != from
         val legs = if (farJump) listOf(from to layout.overview, layout.overview to to) else listOf(from to to)
@@ -110,10 +117,19 @@ fun ChartTableScene(data: LoadedBundle, modifier: Modifier = Modifier) {
                 AttachmentPanel(id = "label_border") { if (settled == "marigot") BorderLabel(data.bundle.zoneBorders.first().label) }
                 AttachmentPanel(id = "panel_detail", size = evidenceSize) {
                     CompositionLocalProvider(LocalDensity provides panelDensity) {
-                        settledEscale?.let { DetailPanel(it, data.evaluations.getValue(it.id), data.bundle) { target = null } }
+                        settledEscale?.let {
+                            DetailPanel(
+                                it, data.evaluations.getValue(it.id), data.bundle,
+                                notes = notes, updateNotes = { next -> notes = next },
+                                onSelect = { id -> target = id }, onBack = { target = null },
+                            )
+                        }
                     }
                 }
-                AttachmentPanel(id = "banner") { SafetyBanner(data.bundle.safetyBanner) }
+                AttachmentPanel(id = "guide") {
+                    ChartGuide(settled == "overview", data.bundle.escales.firstOrNull { it.id == target }?.name)
+                }
+                AttachmentPanel(id = "banner") { SafetyBanner(spatial = true) }
             },
         )
     }
@@ -136,6 +152,8 @@ private fun Entity.placeOnTable(x: Double, y: Double, h: Double, show: Boolean) 
 
 private fun placeAttachments(a: Map<String, Entity>, layout: SceneLayout, data: LoadedBundle, v: View, settled: String?) {
     val atOverview = settled == "overview"
+    // The guide and evidence panel share the space above the chart.
+    a["guide"]?.place(layout.guideCentre, atOverview || settled == null, pitchDeg = 20.0)
     for (e in data.bundle.escales) {
         val p = layout.local(v, e.routeStop.lon, e.routeStop.lat)
         a["label_${e.id}"]?.placeOnTable(p.x, p.y, layout.beaconTopM + 0.05, atOverview)
@@ -154,11 +172,11 @@ private fun placeAttachments(a: Map<String, Entity>, layout: SceneLayout, data: 
         }
         crossing?.let { Projection.toLocal(v, it) }?.let { a["label_border"]?.placeOnTable(it.x + 0.16, it.y, 0.03, true) }
             ?: a["label_border"]?.placeOnTable(0.0, 0.0, 0.0, false)
-        val pp = layout.panel
-        a["panel_detail"]?.place(pp.centre, true, pp.pitchDeg, pp.scale, pp.yawDeg)
     } else {
         listOf("label_gap", "label_border").forEach { a[it]?.placeOnTable(0.0, 0.0, 0.0, false) }
-        a["panel_detail"]?.place(V3(0.0, 0.0, 0.0), false)
     }
+    // A missing record still needs its diagnosis and a way back to overview.
+    val pp = layout.panel
+    a["panel_detail"]?.place(pp.centre, esc != null, pp.pitchDeg, pp.scale, pp.yawDeg)
     a["banner"]?.place(layout.tableToWorld(0.0, -layout.d / 2, 0.0).let { V3(it.x, it.y - SceneLayout.BANNER_DROP_M, it.z + 0.05) }, true)
 }

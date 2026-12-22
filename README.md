@@ -48,6 +48,12 @@ Live data: **Ajaccio â†’ READY** (0.8 km, 102 days, same EEZ 5677); **Marigot â†
    verdict BLOCKED with the two reasons.
 5. Optional: show `adb logcat -s HarborSpatial` for the `1.0f.metersToDp` line and airplane mode to prove offline.
 
+## Compare port records
+
+Select either beacon, then **Compare ports**. The table shows both records against the same reference date. Choose **+90 days** or **+365 days** to see how the verdicts would change if neither source were refreshed. The app runs the same evaluator against a copy of each input. The chart, source data and original verdicts stay unchanged.
+
+With the December 6 bundle, Ajaccio moves from READY to NEEDS REVIEW at +90 days (192 days old), then BLOCKED at +365 days (467 days old). Marigot remains BLOCKED because the gap and zone mismatch persist. An unavailable measurement appears as n/a. **Diagnosis** restores the selected port, and **View Marigot** or **View Ajaccio** opens the other port at the original reference date.
+
 ## Setup on a MacBook Air M2
 
 ```bash

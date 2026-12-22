@@ -8,6 +8,7 @@ import { statusColor } from "../theme";
 import { merc, segmentIntersection, toLocal } from "../geo/projection";
 import { zoneShort } from "../domain/format";
 import { MapAnchor } from "./mapPrimitives";
+import { guide } from "../ui/workbenchCopy";
 import { harbourness, useTable } from "./TableContext";
 import type { Escale, Zone } from "../data/bundleSchema";
 
@@ -97,7 +98,7 @@ function Labels({ escale, active }: { escale: Escale; active: boolean }) {
   return (
     <>
       <Html position={[geo.stop[0], geo.stop[1], 0.01]} zIndexRange={[29, 20]} style={{ pointerEvents: "none" }}>
-        {active && <div data-testid="harbour-stop-label" className={labelBox} style={{ ...labelStyle, transform: "translate(18px, -30%)" }}>
+        {active && <div data-testid="harbour-stop-label" className={labelBox} style={{ ...labelStyle, transform: "translate(18px, -85%)" }}>
           <div className="text-[12px] font-semibold uppercase tracking-[0.12em]" style={{ color: C.sky.hex }}>NAVIGUIDE route stop</div>
           <div className="text-[14px] font-semibold">{escale.route_stop.name}</div>
           <ZoneChip zone={escale.stop_zone} />
@@ -117,9 +118,10 @@ function Labels({ escale, active }: { escale: Escale; active: boolean }) {
         {active && <div
           ref={gapRef}
           data-testid="gap-label"
-          className="fade-in whitespace-nowrap rounded-full px-3 py-1 text-[16px] font-bold tabular-nums"
+          className="fade-in whitespace-nowrap rounded-xl px-3 py-1.5 text-center text-[16px] font-bold tabular-nums"
           style={{ transform: "translate(calc(-100% - 16px), -50%)", background: "rgb(15 23 42 / 0.92)", border: `1.5px solid ${col.hex}`, color: col.fg }}
         >
+          <span className="block text-xs font-medium text-slate-200">{guide.gap}</span>
           {ev.gap_km_display} km
         </div>}
       </Html>

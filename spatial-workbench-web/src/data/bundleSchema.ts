@@ -101,6 +101,8 @@ export function parseBundle(raw: string | undefined | null): Bundle {
   need(data && typeof data === "object", "Bundle is not an object.");
   need(data.schema === BUNDLE_SCHEMA, `Unsupported bundle schema "${String(data.schema)}" (expected "${BUNDLE_SCHEMA}").`);
   need(/^\d{4}-\d{2}-\d{2}$/.test(String(data.reference_date)), "Bundle reference_date is missing or malformed.");
+  const reference = new Date(data.reference_date + "T00:00:00Z");
+  need(Number.isFinite(reference.getTime()) && reference.toISOString().slice(0, 10) === data.reference_date, "Bundle reference_date is not a calendar date.");
   const th = data.thresholds;
   need(th && isNum(th.review_gap_km) && isNum(th.block_gap_km) && isNum(th.review_age_days) && isNum(th.block_age_days), "Bundle thresholds are incomplete.");
   need(Array.isArray(data.escales), "Bundle has no escales.");
