@@ -124,9 +124,13 @@ fun insetFromCenter(widthM: Double, depthM: Double): Inset {
     return Inset(x, south)
 }
 
-/** At least one decimal, two when the published figure needs it (1.65 stays 1.65, not 1.6). */
+/**
+ * At least one decimal, two when the figure needs it (1.65 stays 1.65, not 1.6).
+ * Rounding is half-up to the nearest centimetre, the same rule as the web helper.
+ * kotlin.math.round is half-to-even, so 1.125 m would become 1.12 m. Half-up makes it 1.13 m.
+ */
 fun formatMetres(value: Double, lang: String): String {
-    val cents = kotlin.math.round(value * 100.0).toInt()
+    val cents = kotlin.math.floor(value * 100.0 + 0.5).toInt()
     val whole = cents / 100
     val frac = kotlin.math.abs(cents % 100)
     val text = when {

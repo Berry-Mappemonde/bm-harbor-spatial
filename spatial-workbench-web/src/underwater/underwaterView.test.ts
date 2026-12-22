@@ -9,6 +9,7 @@ import {
   RING_SYMBOL_M,
   anchorSwing,
   diagram,
+  formatMetres,
   frameFor,
   offChart,
   ringSamples,
@@ -119,5 +120,10 @@ describe("underwater view", () => {
     expect(ring[48][0]).toBeCloseTo(ring[0][0], 9);
     expect(ring[48][1]).toBeCloseTo(ring[0][1], 9);
     for (const [x, z] of ring) expect(Math.hypot(x, z)).toBeCloseTo(RING_SYMBOL_M, 9);
+  });
+
+  it("rounds 1.125 m half-up to 1.13 m in English and French", () => {
+    expect(formatMetres(1.125, "en")).toBe("1.13 m");
+    expect(formatMetres(1.125, "fr")).toBe("1,13 m");
   });
 });

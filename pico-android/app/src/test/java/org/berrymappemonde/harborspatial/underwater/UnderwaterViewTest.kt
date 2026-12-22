@@ -111,4 +111,10 @@ class UnderwaterViewTest {
         assertEquals(ring.first().second, ring.last().second, 1e-9)
         for ((x, z) in ring) assertEquals(RING_SYMBOL_M, hypot(x, z), 1e-9)
     }
+
+    @Test
+    fun rounds1_125MetresHalfUpTo1_13() {
+        assertEquals("1.13 m", formatMetres(1.125, "en"))
+        assertEquals("1,13 m", formatMetres(1.125, "fr"))
+    }
 }

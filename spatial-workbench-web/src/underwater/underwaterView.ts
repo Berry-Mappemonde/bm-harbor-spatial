@@ -140,9 +140,13 @@ export function offChart(anchor: { x: number; south: number }, widthM: number, b
   return Math.abs(anchor.x) - RING_SYMBOL_M >= widthM / 2 + Math.max(0, bezelM);
 }
 
-/** At least one decimal, two when the published figure needs it (1.65 stays 1.65, not 1.6). */
+/**
+ * At least one decimal, two when the figure needs it (1.65 stays 1.65, not 1.6).
+ * Rounding is half-up to the nearest centimetre, the same rule as the Kotlin helper.
+ * 1.125 m is exactly halfway and becomes 1.13 m, not 1.12 m.
+ */
 export function formatMetres(value: number, lang: Lang): string {
-  const cents = Math.round(value * 100);
+  const cents = Math.floor(value * 100 + 0.5);
   const whole = Math.trunc(cents / 100);
   const frac = Math.abs(cents % 100);
   const text = frac === 0 ? `${whole}.0` : frac % 10 === 0 ? `${whole}.${frac / 10}` : `${whole}.${String(frac).padStart(2, "0")}`;
