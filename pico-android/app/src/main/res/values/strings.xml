@@ -55,4 +55,6 @@
         <item quantity="other">%1$d other records hidden: %2$s.</item>
     </plurals>
     <string name="back_to_overview">← Back to overview</string>
+    <string name="section_evidence_lab">Evidence lab</string>
+    <string name="lab_assets_unavailable">Evidence lab content could not be loaded. Close and try again.</string>
 </resources>

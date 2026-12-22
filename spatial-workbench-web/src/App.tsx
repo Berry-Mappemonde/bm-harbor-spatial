@@ -8,6 +8,7 @@ import { BundleError } from "./ui/BundleError";
 import { StepBar } from "./ui/StepBar";
 import { OfflinePanel } from "./ui/OfflinePanel";
 import { TokensInspector } from "./ui/TokensInspector";
+import { CompactEvidence, useCompactEvidence } from "./ui/CompactEvidence";
 import { HeaderBar } from "./ui/HeaderBar";
 
 export function App() {
@@ -15,6 +16,8 @@ export function App() {
   const data = useStore((s) => s.data);
   const step = useStore((s) => s.step);
   const entered = useStore((s) => s.entered);
+  const target = useStore(s => s.target);
+  const compact = useCompactEvidence();
 
   useEffect(() => {
     if (!load.ok) return;
@@ -32,13 +35,15 @@ export function App() {
   }
   if (!data) return null;
   return (
-    <div className="relative h-full w-full overflow-hidden" data-testid="workbench-root">
+    <main className="relative h-full w-full overflow-hidden" data-testid="workbench-root">
       <Workbench3D />
       <SafetyBanner overlay />
-      <HeaderBar />
+      {compact && target.kind === "harbour"
+        ? <CompactEvidence key={target.id} id={target.id} />
+        : <HeaderBar />}
       {entered && step === 4 && <OfflinePanel />}
       {entered && step === 5 && <TokensInspector />}
       <StepBar />
-    </div>
+    </main>
   );
 }

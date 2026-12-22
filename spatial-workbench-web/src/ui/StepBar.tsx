@@ -27,7 +27,7 @@ export function StepBar() {
       >
         <ChevronLeft className="size-4" aria-hidden="true" /> Back
       </button>
-      <ol className="flex flex-1 items-center justify-center gap-1.5 overflow-x-auto">
+      <ol className="hidden min-w-0 flex-1 items-center justify-center-safe gap-1.5 overflow-x-auto min-[801px]:flex">
         {steps.map((s) => {
           const active = s.n === step;
           return (
@@ -57,9 +57,9 @@ export function StepBar() {
           );
         })}
       </ol>
-      <span data-testid="step-indicator" className="whitespace-nowrap text-[13px] tabular-nums text-slate-400">
+      <span data-testid="step-indicator" className="flex-1 text-center text-[13px] tabular-nums text-slate-300 min-[801px]:flex-none">
         Step {step} of {STEP_COUNT}
-        {!entered && <span className="ml-2 text-sky-300">· press Next to start</span>}
+        {!entered && <span className="block text-sky-300 min-[801px]:ml-2 min-[801px]:inline">Press Next to start</span>}
       </span>
       <button
         type="button"

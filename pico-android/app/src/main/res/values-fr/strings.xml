@@ -52,4 +52,6 @@
         <item quantity="other">%1$d autres enregistrements masqués : %2$s.</item>
     </plurals>
     <string name="back_to_overview">← Retour à la vue d’ensemble</string>
+    <string name="section_evidence_lab">Atelier des preuves</string>
+    <string name="lab_assets_unavailable">Impossible de charger l’atelier des preuves. Fermez et réessayez.</string>
 </resources>
